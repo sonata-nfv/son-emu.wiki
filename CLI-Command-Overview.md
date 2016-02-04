@@ -12,4 +12,4 @@ This page summarized available son-emu-cli commands.
 | `son-emu-cli compute stop -n vnf1` | Stop container vnf1 |
 | `son-emu-cli compute list` | List info about all running containers |
 | `son-emu-cli compute status -n vnf1` | Get status info of vnf1  |
-| `son-emu-cli network` |  |
+| `son-emu-cli network` | TODO |
