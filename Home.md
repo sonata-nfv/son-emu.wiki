@@ -1,3 +1,4 @@
 Welcome to the son-emu wiki!
 
-(CLI Command Overview)
+## Documentation
+* [[CLI Command Overview]]
