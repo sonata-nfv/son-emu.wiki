@@ -8,8 +8,9 @@ This page summarized available son-emu-cli commands.
 | `son-emu-cli datacenter status -d <dc-label>` | Get status data of DC <dc-label> | 
 | `son-emu-cli compute` |  |
 | `son-emu-cli compute start -d DC1 -n vnf1` | Start a container vnf1 in DC1 |
+| `son-emu-cli compute start -d DC1 -n vnf1 -i firewall -c ./start.sh  | start Docker image 'firewall' with startup script './start.sh' ' |
 | `son-emu-cli compute start -d DC1 -n vnf1 --image ubuntu --net 10.0.0.123/8` | More options |
 | `son-emu-cli compute stop -n vnf1` | Stop container vnf1 |
 | `son-emu-cli compute list` | List info about all running containers |
 | `son-emu-cli compute status -n vnf1` | Get status info of vnf1  |
-| `son-emu-cli network` | TODO |
+| `son-emu-cli network add -src vnf1 -dst vnf2` | Setup a path between vnf1 and vnf2 (this sets the openflow entries in the datacenter's switches accordingly) |
