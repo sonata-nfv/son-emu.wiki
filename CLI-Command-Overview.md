@@ -15,3 +15,5 @@ This page summarized available son-emu-cli commands.
 | `son-emu-cli compute status -n vnf1` | Get status info of vnf1  |
 | `son-emu-cli network`| |
 | `son-emu-cli network add -src vnf1 -dst vnf2` | Setup a path from vnf1 to vnf2 (this sets the openflow entries in the datacenters' switches accordingly) |
+| `son-emu-cli monitor` ||
+| `./son-emu-cli monitor get_rate -vnf fw` | Prints the port statistics of the connected port of vnf 'fw' to the datacenter|
