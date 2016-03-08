@@ -6,17 +6,20 @@ _Note: This API should converge to the API of the original GK as much as possibl
 
 ## REST API:
 <table>
-<th>
-<td>Endpoint:</td>
-<td>Method:</td>
-<td>Header:</td>
-<td>Body:</td>
-</th>
+<tr>
+<td>**Endpoint:**</td>
+<td>**Method:**</td>
+<td>**Header:**</td>
+<td>**Body:**</td>
+<td>**Response:**</td>
+
+</tr>
 <tr>
 <td>/package</td>
 <td>POST</td>
 <td>-</td>
 <td>?</td>
+<td>UUID</td>
 </tr>
 
 </table>
