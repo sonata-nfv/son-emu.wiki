@@ -7,12 +7,11 @@ _Note: This API should converge to the API of the original GK as much as possibl
 ## REST API:
 <table>
 <tr>
-<td>**Endpoint:**</td>
-<td>**Method:**</td>
-<td>**Header:**</td>
-<td>**Body:**</td>
-<td>**Response:**</td>
-
+<th>Endpoint:</th>
+<th>Method:</th>
+<th>Header:</th>
+<th>Body:</th>
+<th>Response:</th>
 </tr>
 <tr>
 <td>/package</td>
