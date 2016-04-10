@@ -9,7 +9,7 @@ This page summarized available son-emu-cli commands.
 | `son-emu-cli compute` |  |
 | `son-emu-cli compute start -d DC1 -n vnf1` | Start a container vnf1 in DC1 |
 | `son-emu-cli compute start -d DC1 -n vnf1 -i firewall -c ./start.sh ` | start Docker image 'firewall' with startup script './start.sh' ' |
-| `son-emu-cli compute start -d DC1 -n vnf1 --image ubuntu --net '(id=input,ip=10.0.0.123/8)'` | More options: define id, ip per interface (eg. link to id , interface options defined in descriptor) |
+| `son-emu-cli compute start -d DC1 -n vnf1 --image ubuntu --net '(id=input,ip=10.0.0.123/8)'` | More options: define id, ip per interface (eg. specify interface options defined in descriptor) |
 | `son-emu-cli compute start -d DC1 -n vnf1 --image ubuntu --net '(id=input,ip=10.0.0.123/8),(id=output1,ip=11.0.0.123/24),(id=output2,ip=12.0.0.123/8)'` | Multiple interfaces |
 | `son-emu-cli compute stop -d DC1 -n vnf1` | Stop container vnf1 |
 | `son-emu-cli compute list` | List info about all running containers |
