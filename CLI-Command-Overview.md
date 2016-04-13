@@ -17,4 +17,4 @@ This page summarized available son-emu-cli commands.
 | `son-emu-cli network`| |
 | `son-emu-cli network add -src vnf1:intf1 -dst vnf2:intf2` | Setup a directional path from vnf1, interface 1 to vnf2, interface 2 (this sets the openflow entries in the datacenters' switches accordingly) |
 | `son-emu-cli monitor` ||
-| `./son-emu-cli monitor get_rate -vnf vnf1:intf1 --metric tx_packets` | Prints the port statistics of vnf 'vnf1' on interface 'intf1'. Possible metrics: tx_bytes, rx_bytes, rx_packets, tx_packets|
+| `./son-emu-cli monitor setup_metric -vnf vnf1:intf1 --metric tx_packets` | Prints the port statistics of vnf 'vnf1' on interface 'intf1'. Possible metrics: tx_bytes, rx_bytes, rx_packets, tx_packets|
