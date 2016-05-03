@@ -7,7 +7,7 @@ This page summarized available son-emu-cli commands.
 | `son-emu-cli datacenter list` | List all data centers of running topology | 
 | `son-emu-cli datacenter status -d <dc-label>` | Get status data of DC <dc-label> | 
 | `son-emu-cli compute` |  |
-| `son-emu-cli compute start -d DC1 -n vnf1` | Start a container vnf1 in DC1 |
+| `son-emu-cli compute start -d DC1 -n vnf1` | Start a container vnf1 in DC1, returns the status info of the container |
 | `son-emu-cli compute start -d DC1 -n vnf1 -i firewall -c ./start.sh ` | start Docker image 'firewall' with startup script './start.sh' ' |
 | `son-emu-cli compute start -d DC1 -n vnf1 --image ubuntu --net '(id=input,ip=10.0.0.123/8)'` | More options: define id, ip per interface (eg. specify interface options defined in descriptor) |
 | `son-emu-cli compute start -d DC1 -n vnf1 --image ubuntu --net '(id=input,ip=10.0.0.123/8),(id=output1,ip=11.0.0.123/24),(id=output2,ip=12.0.0.123/8)'` | Multiple interfaces |
