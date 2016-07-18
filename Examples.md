@@ -9,6 +9,8 @@ docker pull mpeuster/sonata-snort-ids-vnf
 
 ## Example 1: Manually started VNFs
 
+TODO: Description
+
 ```bash
 # 1. (Terminal1) start the demo topology
 sudo python src/emuvim/examples/sonata_y1_demo_topology_1.py
@@ -38,5 +40,11 @@ containernet> exit
 ## Example 2: Empty demo service package
 Deploy SONATA empty demo service package and check the deployment.
 
+TODO: Description
+TODO: Code
+
 ## Example 3: Snort IDS service package
 Deploy Snort IDS service package and test it with additional probing containers.
+
+TODO: Description
+TODO: Code
