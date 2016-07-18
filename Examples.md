@@ -15,8 +15,16 @@ docker pull mpeuster/sonata-snort-ids-vnf
 
 ## Example 1: Manually started VNFs
 
-TODO: Description / setup
+TODO: Description 
+### Setup:
 
+```
++--------+       +--------+
+| client <-------> server |
++--------+       +--------+
+```
+
+### Step-by-step example:
 ```bash
 # 1. (Terminal1) start the demo topology
 sudo python src/emuvim/examples/sonata_y1_demo_topology_1.py
