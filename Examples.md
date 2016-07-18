@@ -21,10 +21,9 @@ son-emu-cli compute start -d dc2 -n server -i registry.sonata-nfv.eu:5000/sonata
 son-emu-cli network add -b -src client:client-eth0 -dst server:server-eth0
 
 # 4. (Terminal1) check if everything works
-containernet> client ifconfig
 containernet> client ping -c2 server
 
-Output:
+# Output:
 PING 10.0.0.4 (10.0.0.4): 56 data bytes
 64 bytes from 10.0.0.4: icmp_seq=0 ttl=64 time=0.499 ms
 64 bytes from 10.0.0.4: icmp_seq=1 ttl=64 time=0.080 ms
