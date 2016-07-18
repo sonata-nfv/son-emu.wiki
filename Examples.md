@@ -89,6 +89,18 @@ PING 10.0.0.8 (10.0.0.8): 56 data bytes
 64 bytes from 10.0.0.8: icmp_seq=0 ttl=64 time=0.130 ms
 ... and so on ...
 
+# 8. (Terminal1) verify that the Snort IDS investigated our ping traffic
+containernet> vnf1 cat /snort-logs/10.0.0.8/ICMP_ECHO_REPLY
+
+# Output:
+...
+07/18-13:05:52.868254 10.0.0.8 -> 10.0.0.6
+ICMP TTL:64 TOS:0x0 ID:37987 IpLen:20 DgmLen:84
+Type:0  Code:0  ID:28  Seq:19  ECHO REPLY
+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+
+
+# 9. (Terminal1) shutdown the emulator
+containernet> exit
 
 
 ```
