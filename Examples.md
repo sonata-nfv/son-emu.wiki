@@ -53,7 +53,15 @@ containernet> exit
 ## Example 2: Empty demo service package
 Deploy SONATA empty demo service package and check the deployment.
 
-TODO: Description  / setup
+TODO: Description
+
+### Setup:
+```
++--------+     +-------+     +--------+
+|  vnf1  <-----> vnf2  <----->  vnf3  |
++--------+     +-------+     +--------+
+```
+
 TODO: Code
 
 ## Example 3: Snort IDS service package
