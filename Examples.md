@@ -17,7 +17,6 @@ docker pull mpeuster/sonata-snort-ids-vnf
 
 TODO: Description 
 ### Setup:
-
 ```
 +--------+       +--------+
 | client <-------> server |
@@ -60,8 +59,16 @@ TODO: Code
 ## Example 3: Snort IDS service package
 Deploy Snort IDS service package and test it with additional probing containers.
 
-TODO: Description / setup
+TODO: Description 
 
+### Setup:
+```
++--------+       +--------+
+| client <-------> server |
++--------+       +--------+
+```
+
+### Step-by-step example:
 ```bash
 # 1. (Terminal1) start the demo topology
 sudo python src/emuvim/examples/sonata_y1_demo_topology_1.py
