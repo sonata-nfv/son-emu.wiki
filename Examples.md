@@ -7,7 +7,7 @@ docker pull mpeuster/sonata-iperf3-vnf
 docker pull mpeuster/sonata-snort-ids-vnf
 ```
 
-## Manually started VNFs
+## Example 1: Manually started VNFs
 
 ```bash
 # 1. (Terminal1) start the demo topology
@@ -17,7 +17,23 @@ sudo python src/emuvim/examples/sonata_y1_demo_topology_1.py
 son-emu-cli compute start -d dc2 -n client -i registry.sonata-nfv.eu:5000/sonata-iperf3-vnf
 son-emu-cli compute start -d dc2 -n server -i registry.sonata-nfv.eu:5000/sonata-iperf3-vnf
 
-# 3. (Terminal 2) do the chain setup
+# 3. (Terminal2) do the chain setup
 son-emu-cli network add -b -src client:client-eth0 -dst server:server-eth0
+
+# 4. (Terminal1) check if everything works
+containernet> client ifconfig
+containernet> client ping -c2 server
+
+Output:
+PING 10.0.0.4 (10.0.0.4): 56 data bytes
+64 bytes from 10.0.0.4: icmp_seq=0 ttl=64 time=0.499 ms
+64 bytes from 10.0.0.4: icmp_seq=1 ttl=64 time=0.080 ms
+--- 10.0.0.4 ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max/stddev = 0.080/0.289/0.499/0.210 ms
+
+# 5. (Terminal1) shutdown the emulator
+containernet> exit
+
 
 ``` 
