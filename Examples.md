@@ -9,7 +9,7 @@ docker pull registry.sonata-nfv.eu:5000/sonata-snort-ids-vnf
 
 ## Example 1: Manually started VNFs
 
-TODO: Description
+TODO: Description / setup
 
 ```bash
 # 1. (Terminal1) start the demo topology
@@ -40,13 +40,13 @@ containernet> exit
 ## Example 2: Empty demo service package
 Deploy SONATA empty demo service package and check the deployment.
 
-TODO: Description
+TODO: Description  / setup
 TODO: Code
 
 ## Example 3: Snort IDS service package
 Deploy Snort IDS service package and test it with additional probing containers.
 
-TODO: Description
+TODO: Description / setup
 
 ```bash
 # 1. (Terminal1) start the demo topology
