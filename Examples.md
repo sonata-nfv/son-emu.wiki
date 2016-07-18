@@ -76,7 +76,6 @@ son-emu-cli compute list
 | dc2          | client      | registry.sonata-nfv.eu:5000/sonata-iperf3-vnf    | 10.0.0.6  | up            | running  |
 +--------------+-------------+--------------------------------------------------+-----------+---------------+----------+
 
-
 # 6. (Terminal2) connect probing containers to chain
 son-emu-cli network add -b -src client:client-eth0 -dst vnf1:input
 son-emu-cli network add -b -src vnf1:output -dst server:server-eth0
