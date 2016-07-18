@@ -47,4 +47,33 @@ TODO: Code
 Deploy Snort IDS service package and test it with additional probing containers.
 
 TODO: Description
-TODO: Code
+
+```bash
+# 1. (Terminal1) start the demo topology
+sudo python src/emuvim/examples/sonata_y1_demo_topology_1.py
+
+# 2. (Terminal2) push snort service package to dummy gatekeeper
+curl -i -X POST -F package=@sonata-snort-service.son http://127.0.0.1:5000/packages
+
+# 3. (Terminal2) instantiate snort service
+curl -X POST http://127.0.0.1:5000/instantiations -d "{}"
+
+# 4. (Terminal2) start additional probing containers (iperf3 client and server)
+son-emu-cli compute start -d dc2 -n client -i registry.sonata-nfv.eu:5000/sonata-iperf3-vnf
+son-emu-cli compute start -d dc2 -n server -i registry.sonata-nfv.eu:5000/sonata-iperf3-vnf
+
+# 5. (Terminal2) check if all containers are up
+son-emu-cli compute list
+
+# Output:
+
+TODO
+
+# 6. (Terminal2) connect probing containers to chain
+son-emu-cli network add -b -src client:client-eth0 -dst vnf1:input
+son-emu-cli network add -b -src vnf1:output -dst server:server-eth0
+
+# 7. (Terminal1) verify that service works
+
+TODO
+```
