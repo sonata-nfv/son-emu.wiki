@@ -3,7 +3,7 @@ Containers that should be executed within the emulator need to fulfill the follo
 * `ifconfig` installed (e.g., Ubuntu `net-tools` package)
 * `ip` installed (e.g., Ubuntu `iproute` package)
 
-The container should **not** have an entrypoint that _blocks_ e.g. that directly starts a server process. This would break Containernet's runtime configuration mechanisms. The process that should be started after the emulator has configured everything can be defined by a new entry point, as follows:
+The container should **not** have an entrypoint that _blocks_ e.g. that directly starts a server process. This would break Containernet's runtime configuration mechanisms. The process that should be started after the emulator has configured everything can be defined by a new entry point, as follows (used if service is deployed through dummy gatekeeper):
 
 ```
 ENV SON_EMU_CMD ./my_start_command
