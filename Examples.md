@@ -3,11 +3,13 @@
 
 ```bash
 # 0. download test container images used for the examples
+docker pull registry.sonata-nfv.eu:5000/sonata-empty-vnf
 docker pull registry.sonata-nfv.eu:5000/sonata-iperf3-vnf
 docker pull registry.sonata-nfv.eu:5000/sonata-snort-ids-vnf
 ```
 or (if no access to SONATA registry):
 ```
+docker pull mpeuster/sonata-empty-vnf
 docker pull mpeuster/sonata-iperf3-vnf
 docker pull mpeuster/sonata-snort-ids-vnf
 ```
@@ -30,8 +32,8 @@ This example shows a very basic use case of the emulator. It does not use any pr
 sudo python src/emuvim/examples/sonata_y1_demo_topology_1.py
 
 # 2. (Terminal2) add start two containers in dc2
-son-emu-cli compute start -d dc2 -n client -i registry.sonata-nfv.eu:5000/sonata-iperf3-vnf
-son-emu-cli compute start -d dc2 -n server -i registry.sonata-nfv.eu:5000/sonata-iperf3-vnf
+son-emu-cli compute start -d dc2 -n client -i registry.sonata-nfv.eu:5000/sonata-empty-vnf
+son-emu-cli compute start -d dc2 -n server -i registry.sonata-nfv.eu:5000/sonata-empty-vnf
 
 # 3. (Terminal2) do the chain setup
 son-emu-cli network add -b -src client:client-eth0 -dst server:server-eth0
