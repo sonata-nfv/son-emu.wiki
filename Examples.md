@@ -15,7 +15,8 @@ docker pull mpeuster/sonata-snort-ids-vnf
 
 ## Example 1: Manually started VNFs
 
-TODO: Description 
+This example shows a very basic use case of the emulator. It does not use any pre-defined service package but shows how a user can manually start two VNF containers and connect (chain) them.
+
 ### Setup:
 ```
 +--------+       +--------+
@@ -51,9 +52,8 @@ containernet> exit
 ``` 
 
 ## Example 2: Empty demo service package
-Deploy SONATA empty demo service package and check the deployment.
 
-TODO: Description
+Deploy SONATA empty demo service package (from `son-examples`) and check if the containers are deployed correctly and the automatic chaining setup works.
 
 ### Setup:
 ```
@@ -65,9 +65,7 @@ TODO: Description
 TODO: Code
 
 ## Example 3: Snort IDS service package
-Deploy Snort IDS service package and test it with additional probing containers.
-
-TODO: Description 
+Deploy Snort IDS service package (from `son-examples`), manually start additional probing containers (iperf client/server), and connect them to the deployed chain. Check if Snort VNF works correctly and monitors traffic sent between client and server container. 
 
 ### Setup:
 ```
