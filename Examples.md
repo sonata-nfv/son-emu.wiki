@@ -7,7 +7,7 @@ docker pull mpeuster/sonata-iperf3-vnf
 docker pull mpeuster/sonata-snort-ids-vnf
 ```
 
-## Simple Manual VNFs
+## Manually started VNFs
 
 ```bash
 # 1. (Terminal1) start the demo topology
