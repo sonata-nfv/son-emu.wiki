@@ -3,8 +3,8 @@
 
 ```bash
 # 0. download test container images used for the examples
-docker pull mpeuster/sonata-iperf3-vnf
-docker pull mpeuster/sonata-snort-ids-vnf
+docker pull registry.sonata-nfv.eu:5000/sonata-iperf3-vnf
+docker pull registry.sonata-nfv.eu:5000/sonata-snort-ids-vnf
 ```
 
 ## Example 1: Manually started VNFs
@@ -66,14 +66,29 @@ son-emu-cli compute start -d dc2 -n server -i registry.sonata-nfv.eu:5000/sonata
 son-emu-cli compute list
 
 # Output:
++--------------+-------------+--------------------------------------------------+-----------+---------------+----------+
+| Datacenter   | Container   | Image                                            | eth0 IP   | eth0 status   | Status   |
++==============+=============+==================================================+===========+===============+==========+
+| dc2          | vnf1        | registry.sonata-nfv.eu:5000/sonata-snort-ids-vnf | 10.0.0.2  | up            | running  |
++--------------+-------------+--------------------------------------------------+-----------+---------------+----------+
+| dc2          | server      | registry.sonata-nfv.eu:5000/sonata-iperf3-vnf    | 10.0.0.8  | up            | running  |
++--------------+-------------+--------------------------------------------------+-----------+---------------+----------+
+| dc2          | client      | registry.sonata-nfv.eu:5000/sonata-iperf3-vnf    | 10.0.0.6  | up            | running  |
++--------------+-------------+--------------------------------------------------+-----------+---------------+----------+
 
-TODO
 
 # 6. (Terminal2) connect probing containers to chain
 son-emu-cli network add -b -src client:client-eth0 -dst vnf1:input
 son-emu-cli network add -b -src vnf1:output -dst server:server-eth0
 
-# 7. (Terminal1) verify that service works
+# 7. (Terminal1) verify that client can connect to server through IDS VNF
+containernet>  client ping -c20 server
 
-TODO
+# Output:
+PING 10.0.0.8 (10.0.0.8): 56 data bytes
+64 bytes from 10.0.0.8: icmp_seq=0 ttl=64 time=0.130 ms
+... and so on ...
+
+
+
 ```
