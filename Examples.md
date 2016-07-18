@@ -18,6 +18,6 @@ son-emu-cli compute start -d dc2 -n client -i registry.sonata-nfv.eu:5000/sonata
 son-emu-cli compute start -d dc2 -n server -i registry.sonata-nfv.eu:5000/sonata-iperf3-vnf
 
 # 3. (Terminal 2) do the chain setup
-son-emu-cli network add -src client:client-eth0 -dst server:server-eth0
+son-emu-cli network add -b -src client:client-eth0 -dst server:server-eth0
 
 ``` 
