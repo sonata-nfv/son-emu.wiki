@@ -33,6 +33,8 @@ round-trip min/avg/max/stddev = 0.080/0.289/0.499/0.210 ms
 
 # 5. (Terminal1) shutdown the emulator
 containernet> exit
-
-
 ``` 
+
+## Example 2: Deploy SONATA empty demo service package and check the deployment
+
+## Example 3: Deploy Snort IDS service package and test it with additional probing containers
