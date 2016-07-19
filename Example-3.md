@@ -13,6 +13,11 @@ docker pull mpeuster/sonata-iperf3-vnf
 docker pull mpeuster/sonata-snort-ids-vnf
 ```
 
+```bash
+# 1. package the service-project from the son-examples repository
+son-package --project sonata-snort-service -n sonata-snort-service
+```
+
 ## Example 3: Snort IDS service package
 Deploy Snort IDS service package (from `son-examples`), manually start additional probing containers (iperf client/server), and connect them to the deployed chain. Check if Snort VNF works correctly and monitors traffic sent between client and server container. 
 
