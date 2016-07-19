@@ -13,3 +13,15 @@ docker pull mpeuster/sonata-iperf3-vnf
 docker pull mpeuster/sonata-snort-ids-vnf
 ```
 
+## Example 2: Empty demo service package
+
+Deploy SONATA empty demo service package (from `son-examples`) and check if the containers are deployed correctly and the automatic chaining setup works.
+
+### Setup:
+```
++--------+     +-------+     +--------+
+|  vnf1  <-----> vnf2  <----->  vnf3  |
++--------+     +-------+     +--------+
+```
+
+TODO: Code
