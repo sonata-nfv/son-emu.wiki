@@ -40,7 +40,8 @@ son-push http://127.0.0.1:5000 -U sonata-snort-service.son
 (alternative: curl -i -X POST -F package=@sonata-snort-service.son http://127.0.0.1:5000/packages)
 
 # 3. (Terminal2) instantiate snort service
-curl -X POST http://127.0.0.1:5000/instantiations -d "{}"
+son-push http://127.0.0.1:5000 -D last
+(alternative: curl -X POST http://127.0.0.1:5000/instantiations -d "{}")
 
 # 4. (Terminal2) start additional probing containers (iperf3 client and server)
 son-emu-cli compute start -d dc2 -n client -i registry.sonata-nfv.eu:5000/sonata-iperf3-vnf
