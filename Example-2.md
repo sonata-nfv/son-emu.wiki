@@ -13,6 +13,13 @@ docker pull mpeuster/sonata-iperf3-vnf
 docker pull mpeuster/sonata-snort-ids-vnf
 ```
 
+```bash
+# 1. package the service-project from the son-examples repository
+son-package --project sonata-empty-service -n sonata-empty-service
+```
+Note: Download and package the example service like described [here](https://github.com/sonata-nfv/son-examples#packaging).
+
+
 ## Example 2: Empty demo service package
 
 Deploy SONATA empty service package (from `son-examples`) and check if the containers are deployed correctly and the automatic chaining setup works.
