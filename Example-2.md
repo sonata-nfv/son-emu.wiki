@@ -15,7 +15,9 @@ docker pull mpeuster/sonata-snort-ids-vnf
 
 ## Example 2: Empty demo service package
 
-Deploy SONATA empty demo service package (from `son-examples`) and check if the containers are deployed correctly and the automatic chaining setup works.
+Deploy SONATA empty service package (from `son-examples`) and check if the containers are deployed correctly and the automatic chaining setup works.
+
+Note: Download and package the example service like described [here](https://github.com/sonata-nfv/son-examples#packaging).
 
 ### Setup:
 ```
