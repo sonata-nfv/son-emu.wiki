@@ -43,7 +43,8 @@ son-push http://127.0.0.1:5000 -U sonata-empty-service.son
 (alternative: curl -i -X POST -F package=@sonata-empty-service.son http://127.0.0.1:5000/packages)
 
 # 3. (Terminal2) instantiate snort service
-curl -X POST http://127.0.0.1:5000/instantiations -d "{}"
+son-push http://127.0.0.1:5000 -D last
+(alternative: curl -X POST http://127.0.0.1:5000/instantiations -d "{}")
 
 # 4. (Terminal2) check if all containers are up
 son-emu-cli compute list
