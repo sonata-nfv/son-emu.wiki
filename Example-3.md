@@ -81,8 +81,39 @@ ICMP TTL:64 TOS:0x0 ID:37987 IpLen:20 DgmLen:84
 Type:0  Code:0  ID:28  Seq:19  ECHO REPLY
 =+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+=+
 
-# 9. (Terminal1) shutdown the emulator
+
+
+```
+
+
+### Extension:
+
+Instead of closing the emulator you can also do some `iperf3`-based experiments, like described in the following:
+
+```bash
+# 9. (Terminal1) Start iperf3 server in server container
+containernet> server iperf3 -s &
+
+# 10. (Terminal1) Start iperf3 client and send TCP traffic for 10 seconds
+containernet> client iperf3 -c 10.0.0.8 -t 10
+
+# Output:
+[ ID] Interval           Transfer     Bandwidth       Retr
+[  4]   0.00-10.00  sec  11.1 GBytes  9.53 Gbits/sec  407             sender
+[  4]   0.00-10.00  sec  11.1 GBytes  9.52 Gbits/sec                  receiver
+
+# Note: The high transfer rate is caused by the fact that we didn't specify any artificial link delay in our demo topology.
+
+# 11. (Terminal1) The snort logs for the iperf traffic can be found in:
+containernet> vnf1 ls /snort-logs/10.0.0.6
+
+# Output:
+ICMP_ECHO  TCP:50204-5201  TCP:50205-5201
+
+```
+
+### Stop
+```bash
+# (Terminal1) shutdown the emulator
 containernet> exit
-
-
 ```
