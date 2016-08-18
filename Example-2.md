@@ -53,17 +53,17 @@ son-emu-cli compute list
 +--------------+-------------+----------------------------------------------+-----------+---------------+----------+
 | Datacenter   | Container   | Image                                        | eth0 IP   | eth0 status   | Status   |
 +==============+=============+==============================================+===========+===============+==========+
-| dc2          | vnf2        | registry.sonata-nfv.eu:5000/sonata-empty-vnf | 10.0.0.6  | up            | running  |
+| dc2          | empty_vnf2  | registry.sonata-nfv.eu:5000/sonata-empty-vnf | 10.0.0.6  | up            | running  |
 +--------------+-------------+----------------------------------------------+-----------+---------------+----------+
-| dc2          | vnf3        | registry.sonata-nfv.eu:5000/sonata-empty-vnf | 10.0.0.10 | up            | running  |
+| dc2          | empty_vnf3  | registry.sonata-nfv.eu:5000/sonata-empty-vnf | 10.0.0.10 | up            | running  |
 +--------------+-------------+----------------------------------------------+-----------+---------------+----------+
-| dc2          | vnf1        | registry.sonata-nfv.eu:5000/sonata-empty-vnf | 10.0.0.2  | up            | running  |
+| dc2          | empty_vnf1  | registry.sonata-nfv.eu:5000/sonata-empty-vnf | 10.0.0.2  | up            | running  |
 +--------------+-------------+----------------------------------------------+-----------+---------------+----------+
 
 
 
 # 5. (Terminal1) lets check the network config of one container
-containernet>  vnf2 ifconfig
+containernet>  empty_vnf2 ifconfig
 
 # Output (shortened)
 eth0      Link encap:Ethernet  HWaddr 02:42:ac:11:00:03  
@@ -78,14 +78,14 @@ output    Link encap:Ethernet  HWaddr 32:9c:0e:57:4a:d4
           inet addr:201.0.0.1  Bcast:201.0.0.255  Mask:255.255.255.0
 
 # 6. (Terminal1) verify that the chained connection between vnf1 and vnf2 works
-containernet> vnf1 ping -c 2 200.0.0.2
+containernet> empty_vnf1 ping -c 2 200.0.0.2
 
 # Output
 PING 200.0.0.2 (200.0.0.2): 56 data bytes
 64 bytes from 200.0.0.2: icmp_seq=0 ttl=64 time=1.066 ms
 
 # 7. (Terminal1) verify that the chained connection between vnf2 and vnf3 works
-containernet> vnf2 ping -c 2 201.0.0.2
+containernet> empty_vnf2 ping -c 2 201.0.0.2
 
 # Output
 PING 201.0.0.2 (201.0.0.2): 56 data bytes
