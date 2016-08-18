@@ -17,8 +17,8 @@ TBD
 sudo python src/emuvim/examples/sonata_y1_demo_topology_1.py
 
 # 2. (Terminal2) push snort service package to dummy gatekeeper
-son-push http://127.0.0.1:5000 -U sonata-snort-service.son 
-(alternative: curl -i -X POST -F package=@sonata-snort-service.son http://127.0.0.1:5000/packages)
+son-push http://127.0.0.1:5000 -U sonata-vtc-service.son 
+(alternative: curl -i -X POST -F package=@sonata-vtc-service.son http://127.0.0.1:5000/packages)
 
 # 3. (Terminal2) instantiate snort service
 son-push http://127.0.0.1:5000 -D last
@@ -32,19 +32,25 @@ son-emu-cli compute start -d dc2 -n server -i registry.sonata-nfv.eu:5000/sonata
 son-emu-cli compute list
 
 # Output:
-+--------------+-------------+--------------------------------------------------+-----------+---------------+----------+
-| Datacenter   | Container   | Image                                            | eth0 IP   | eth0 status   | Status   |
-+==============+=============+==================================================+===========+===============+==========+
-| dc2          | vnf1        | registry.sonata-nfv.eu:5000/sonata-snort-ids-vnf | 10.0.0.2  | up            | running  |
-+--------------+-------------+--------------------------------------------------+-----------+---------------+----------+
-| dc2          | server      | registry.sonata-nfv.eu:5000/sonata-iperf3-vnf    | 10.0.0.8  | up            | running  |
-+--------------+-------------+--------------------------------------------------+-----------+---------------+----------+
-| dc2          | client      | registry.sonata-nfv.eu:5000/sonata-iperf3-vnf    | 10.0.0.6  | up            | running  |
-+--------------+-------------+--------------------------------------------------+-----------+---------------+----------+
++--------------+-------------+-----------------------------------------------+-----------+---------------+----------+
+| Datacenter   | Container   | Image                                         | eth0 IP   | eth0 status   | Status   |
++==============+=============+===============================================+===========+===============+==========+
+| dc2          | vtc_vnf     | registry.sonata-nfv.eu:5000/sonata-vtc-vnf    | 10.0.10.1 | up            | running  |
++--------------+-------------+-----------------------------------------------+-----------+---------------+----------+
+| dc2          | client      | registry.sonata-nfv.eu:5000/sonata-iperf3-vnf | 10.0.0.6  | up            | running  |
++--------------+-------------+-----------------------------------------------+-----------+---------------+----------+
+| dc2          | server      | registry.sonata-nfv.eu:5000/sonata-iperf3-vnf | 10.0.0.8  | up            | running  |
++--------------+-------------+-----------------------------------------------+-----------+---------------+----------+
 
 # 6. (Terminal2) connect probing containers to chain
-son-emu-cli network add -b -src client:client-eth0 -dst vnf1:input
-son-emu-cli network add -b -src vnf1:output -dst server:server-eth0
+son-emu-cli network add -src client:client-eth0 -dst vtc_vnf:input
+son-emu-cli network add -src vtc_vnf:output -dst server:server-eth0
+son-emu-cli network add -src server:server-eth0 -dst client:client-eth0
+
+# X. (Terminal3)
+docker attach mn.vtc_vnf
+screen -r
+
 
 # 7. (Terminal1) verify that client can connect to server through IDS VNF
 containernet>  client ping -c20 server
