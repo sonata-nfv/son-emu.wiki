@@ -2,15 +2,9 @@
 
 ```bash
 # 0. download test container images used for the examples
-docker pull registry.sonata-nfv.eu:5000/sonata-empty-vnf
-docker pull registry.sonata-nfv.eu:5000/sonata-iperf3-vnf
-docker pull registry.sonata-nfv.eu:5000/sonata-snort-ids-vnf
-```
-or (if no access to SONATA registry):
-```
-docker pull mpeuster/sonata-empty-vnf
-docker pull mpeuster/sonata-iperf3-vnf
-docker pull mpeuster/sonata-snort-ids-vnf
+docker pull sonatanfv/sonata-empty-vnf
+docker pull sonatanfv/sonata-iperf3-vnf
+docker pull sonatanfv/sonata-snort-ids-vnf
 ```
 
 ```bash
@@ -44,8 +38,8 @@ son-push http://127.0.0.1:5000 -D last
 (alternative: curl -X POST http://127.0.0.1:5000/instantiations -d "{}")
 
 # 4. (Terminal2) start additional probing containers (iperf3 client and server)
-son-emu-cli compute start -d dc2 -n client -i registry.sonata-nfv.eu:5000/sonata-iperf3-vnf
-son-emu-cli compute start -d dc2 -n server -i registry.sonata-nfv.eu:5000/sonata-iperf3-vnf
+son-emu-cli compute start -d dc2 -n client -i sonatanfv/sonata-iperf3-vnf
+son-emu-cli compute start -d dc2 -n server -i sonatanfv/sonata-iperf3-vnf
 
 # 5. (Terminal2) check if all containers are up
 son-emu-cli compute list
@@ -54,11 +48,11 @@ son-emu-cli compute list
 +--------------+-------------+--------------------------------------------------+-----------+---------------+----------+
 | Datacenter   | Container   | Image                                            | eth0 IP   | eth0 status   | Status   |
 +==============+=============+==================================================+===========+===============+==========+
-| dc2          | snort_vnf   | registry.sonata-nfv.eu:5000/sonata-snort-ids-vnf | 10.0.0.2  | up            | running  |
+| dc2          | snort_vnf   | sonatanfv/sonata-snort-ids-vnf                   | 10.0.0.2  | up            | running  |
 +--------------+-------------+--------------------------------------------------+-----------+---------------+----------+
-| dc2          | server      | registry.sonata-nfv.eu:5000/sonata-iperf3-vnf    | 10.0.0.8  | up            | running  |
+| dc2          | server      | sonatanfv/sonata-iperf3-vnf                      | 10.0.0.8  | up            | running  |
 +--------------+-------------+--------------------------------------------------+-----------+---------------+----------+
-| dc2          | client      | registry.sonata-nfv.eu:5000/sonata-iperf3-vnf    | 10.0.0.6  | up            | running  |
+| dc2          | client      | sonatanfv/sonata-iperf3-vnf                      | 10.0.0.6  | up            | running  |
 +--------------+-------------+--------------------------------------------------+-----------+---------------+----------+
 
 # 6. (Terminal2) connect probing containers to chain
