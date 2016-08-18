@@ -54,7 +54,7 @@ son-emu-cli compute list
 +--------------+-------------+--------------------------------------------------+-----------+---------------+----------+
 | Datacenter   | Container   | Image                                            | eth0 IP   | eth0 status   | Status   |
 +==============+=============+==================================================+===========+===============+==========+
-| dc2          | vnf1        | registry.sonata-nfv.eu:5000/sonata-snort-ids-vnf | 10.0.0.2  | up            | running  |
+| dc2          | snort_vnf   | registry.sonata-nfv.eu:5000/sonata-snort-ids-vnf | 10.0.0.2  | up            | running  |
 +--------------+-------------+--------------------------------------------------+-----------+---------------+----------+
 | dc2          | server      | registry.sonata-nfv.eu:5000/sonata-iperf3-vnf    | 10.0.0.8  | up            | running  |
 +--------------+-------------+--------------------------------------------------+-----------+---------------+----------+
@@ -62,8 +62,8 @@ son-emu-cli compute list
 +--------------+-------------+--------------------------------------------------+-----------+---------------+----------+
 
 # 6. (Terminal2) connect probing containers to chain
-son-emu-cli network add -b -src client:client-eth0 -dst vnf1:input
-son-emu-cli network add -b -src vnf1:output -dst server:server-eth0
+son-emu-cli network add -b -src client:client-eth0 -dst snort_vnf:input
+son-emu-cli network add -b -src snort_vnf:output -dst server:server-eth0
 
 # 7. (Terminal1) verify that client can connect to server through IDS VNF
 containernet>  client ping -c20 server
@@ -74,7 +74,7 @@ PING 10.0.0.8 (10.0.0.8): 56 data bytes
 ... and so on ...
 
 # 8. (Terminal1) verify that the Snort IDS investigated our ping traffic
-containernet> vnf1 cat /snort-logs/10.0.0.8/ICMP_ECHO_REPLY
+containernet> snort_vnf cat /snort-logs/10.0.0.8/ICMP_ECHO_REPLY
 
 # Output:
 ...
@@ -107,7 +107,7 @@ containernet> client iperf3 -c 10.0.0.8 -t 10
 # Note: The high transfer rate is caused by the fact that we didn't specify any artificial link delay in our demo topology.
 
 # 11. (Terminal1) The snort logs for the iperf traffic can be found in:
-containernet> vnf1 ls /snort-logs/10.0.0.6
+containernet> snort_vnf ls /snort-logs/10.0.0.6
 
 # Output:
 ICMP_ECHO  TCP:50204-5201  TCP:50205-5201
