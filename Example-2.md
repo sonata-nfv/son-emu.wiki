@@ -2,16 +2,11 @@
 
 ```bash
 # 0. download test container images used for the examples
-docker pull registry.sonata-nfv.eu:5000/sonata-empty-vnf
-docker pull registry.sonata-nfv.eu:5000/sonata-iperf3-vnf
-docker pull registry.sonata-nfv.eu:5000/sonata-snort-ids-vnf
+docker pull sonatanfv/sonata-empty-vnf
+docker pull sonatanfv/sonata-iperf3-vnf
+docker pull sonatanfv/sonata-snort-ids-vnf
 ```
-or (if no access to SONATA registry):
-```
-docker pull mpeuster/sonata-empty-vnf
-docker pull mpeuster/sonata-iperf3-vnf
-docker pull mpeuster/sonata-snort-ids-vnf
-```
+
 
 ```bash
 # 1. package the service-project from the son-examples repository
@@ -53,11 +48,11 @@ son-emu-cli compute list
 +--------------+-------------+----------------------------------------------+-----------+---------------+----------+
 | Datacenter   | Container   | Image                                        | eth0 IP   | eth0 status   | Status   |
 +==============+=============+==============================================+===========+===============+==========+
-| dc2          | empty_vnf2  | registry.sonata-nfv.eu:5000/sonata-empty-vnf | 10.0.0.6  | up            | running  |
+| dc2          | empty_vnf2  | sonatanfv/sonata-empty-vnf                   | 10.0.0.6  | up            | running  |
 +--------------+-------------+----------------------------------------------+-----------+---------------+----------+
-| dc2          | empty_vnf3  | registry.sonata-nfv.eu:5000/sonata-empty-vnf | 10.0.0.10 | up            | running  |
+| dc2          | empty_vnf3  | sonatanfv/sonata-empty-vnf                   | 10.0.0.10 | up            | running  |
 +--------------+-------------+----------------------------------------------+-----------+---------------+----------+
-| dc2          | empty_vnf1  | registry.sonata-nfv.eu:5000/sonata-empty-vnf | 10.0.0.2  | up            | running  |
+| dc2          | empty_vnf1  | sonatanfv/sonata-empty-vnf                   | 10.0.0.2  | up            | running  |
 +--------------+-------------+----------------------------------------------+-----------+---------------+----------+
 
 
