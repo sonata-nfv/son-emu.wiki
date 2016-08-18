@@ -86,6 +86,12 @@ Connecting to host 10.0.0.8, port 5201
 [  4]   0.00-10.00  sec  12.4 MBytes  10.4 Mbits/sec  2206             sender
 [  4]   0.00-10.00  sec  12.3 MBytes  10.3 Mbits/sec                  receiver
 
+# Output vTC (Terminal 3):
+Forwarded 1514 bytes packet
+Forwarded 255 bytes packet
+139 pps
+
+
 ```
 
 
