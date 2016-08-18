@@ -2,7 +2,7 @@
 
 TBD
 
-## Example 3: vTC service package
+## Example 4: vTC service package
 
 ### Setup:
 ```
