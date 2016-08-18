@@ -1,6 +1,17 @@
 ## Preparation
 
-TBD
+```bash
+# 0. download test container images used for the examples
+docker pull sonatanfv/sonata-iperf3-vnf
+docker pull sonatanfv/sonata-vtc-vnf
+```
+
+```bash
+# 1. package the service-project from the son-examples repository
+son-package --project sonata-vtc-service -n sonata-vtc-service
+```
+Note: Download and package the example service like described [here](https://github.com/sonata-nfv/son-examples#packaging).
+
 
 Sources:
 * Service: [son-examples/service-projects](https://github.com/sonata-nfv/son-examples/tree/master/service-projects/sonata-vtc-service-emu)
