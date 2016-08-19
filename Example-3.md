@@ -108,6 +108,20 @@ ICMP_ECHO  TCP:50204-5201  TCP:50205-5201
 
 ```
 
+### Extension II (Y1 demo like):
+
+This extension should showcase how a possible demo could look like. The story is:
+
+1. Start the Snort VNF with simple rules (e.g. alert for SSH connections on tcp:22)
+2. Argue: This is not sufficient, people might try for SSH on other ports, we want also detect these attempts
+3. Modify the Snort rules at runtime (add rule that checks for SSH in the packet content)
+4. Show that the updated VNF can detect SSH on all ports now
+
+
+```bash
+TBD
+```
+
 ### Stop
 ```bash
 # (Terminal1) shutdown the emulator
