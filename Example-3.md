@@ -131,10 +131,10 @@ client ssh server
 
 # (Terminal 1) Lets try SSH on another port
 server ncat -k -l 12345 & 
-client ssh -p 12345 server
+client ssh -o ConnectTimeout=1 -p 12345 server
 
 # (Terminal 3) No output! We don't detect it. Lets add a rule to our Snort config to do DPI-based detection
-vim rules/sonata.rules
+vim /etc/snort/snort.conf
 # uncomment last line:
 alert tcp any any -> any any (msg:"Attention! Some bad guy wants to SSH into your network!";content:"SSH-";sid:9999999;rev:1)
 # save, restart snort and start monitoring again
@@ -142,7 +142,7 @@ sh restart_snort.sh
 tail -f /snort-logs/alert
 
 # (Terminal 1) Lets try SSH on another port again
-client ssh -p 12345 server
+client ssh -o ConnectTimeout=1 -p 12345 server
 
 # (Terminal 3) Now we detect SSH connections an any port:
 [**] [1:9999999:1] Attention! Some bad guy wants to SSH into your network! [**] [Priority: 0] {TCP} 10.0.0.6:60131 -> 10.0.0.8:12345
