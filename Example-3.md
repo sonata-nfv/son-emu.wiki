@@ -138,7 +138,7 @@ vim rules/sonata.rules
 # uncomment last line:
 alert tcp any any -> any any (msg:"Attention! Some bad guy wants to SSH into your network!";content:"SSH-";sid:9999999;rev:1)
 # save, restart snort and start monitoring again
-./restart_snort.sh 
+sh restart_snort.sh 
 tail -f /snort-logs/alert
 
 # (Terminal 1) Lets try SSH on another port again
