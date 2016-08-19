@@ -142,7 +142,7 @@ alert tcp any any -> any any (msg:"Attention! Some bad guy wants to SSH into you
 tail -f /snort-logs/alert
 
 # (Terminal 1) Lets try SSH on another port again
-TBD
+client ssh -p 12345 server
 
 ```
 
