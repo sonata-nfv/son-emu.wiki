@@ -44,8 +44,8 @@ son-push http://127.0.0.1:5000 -D last
 (alternative: curl -X POST http://127.0.0.1:5000/instantiations -d "{}")
 
 # 4. (Terminal2) start additional probing containers (iperf3 client and server)
-son-emu-cli compute start -d dc2 -n client -i registry.sonata-nfv.eu:5000/sonata-iperf3-vnf
-son-emu-cli compute start -d dc2 -n server -i registry.sonata-nfv.eu:5000/sonata-iperf3-vnf
+son-emu-cli compute start -d dc2 -n client -i sonatanfv/sonata-iperf3-vnf
+son-emu-cli compute start -d dc2 -n server -i sonatanfv/sonata-iperf3-vnf
 
 # 5. (Terminal2) check if all containers are up
 son-emu-cli compute list
@@ -54,11 +54,11 @@ son-emu-cli compute list
 +--------------+-------------+-----------------------------------------------+-----------+---------------+----------+
 | Datacenter   | Container   | Image                                         | mgmt IP   | mgmt status   | Status   |
 +==============+=============+===============================================+===========+===============+==========+
-| dc2          | vtc_vnf     | registry.sonata-nfv.eu:5000/sonata-vtc-vnf    | 10.0.10.1 | up            | running  |
+| dc2          | vtc_vnf     | sonatanfv/sonata-vtc-vnf                      | 10.0.10.1 | up            | running  |
 +--------------+-------------+-----------------------------------------------+-----------+---------------+----------+
-| dc2          | client      | registry.sonata-nfv.eu:5000/sonata-iperf3-vnf | 10.0.0.6  | up            | running  |
+| dc2          | client      | sonatanfv/sonata-iperf3-vnf                   | 10.0.0.6  | up            | running  |
 +--------------+-------------+-----------------------------------------------+-----------+---------------+----------+
-| dc2          | server      | registry.sonata-nfv.eu:5000/sonata-iperf3-vnf | 10.0.0.8  | up            | running  |
+| dc2          | server      | sonatanfv/sonata-iperf3-vnf                   | 10.0.0.8  | up            | running  |
 +--------------+-------------+-----------------------------------------------+-----------+---------------+----------+
 
 # 6. (Terminal2) connect probing containers to chain (attention: backward direction needs a separated path!)
