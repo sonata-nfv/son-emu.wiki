@@ -108,7 +108,7 @@ ICMP_ECHO  TCP:50204-5201  TCP:50205-5201
 
 ```
 
-### Extension II (Y1 demo like):
+### Extension II (Y1 demo example):
 
 This extension should showcase how a possible demo could look like. The story is:
 
