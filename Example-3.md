@@ -130,7 +130,7 @@ client ssh server
 [**] [1:9999998:1] Attention! Some bad guy wants to SSH into your network (tcp:22)! [**] [Priority: 0] {TCP} 10.0.0.6:37990 -> 10.0.0.8:22
 
 # (Terminal 1) Lets try SSH on another port
-server ncat -l 12345 & 
+server ncat -k -l 12345 & 
 client ssh -p 12345 server
 
 # (Terminal 3) No output! We don't detect it. Lets add a rule to our Snort config to do DPI-based detection
