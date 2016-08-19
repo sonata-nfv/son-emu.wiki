@@ -144,6 +144,9 @@ tail -f /snort-logs/alert
 # (Terminal 1) Lets try SSH on another port again
 client ssh -p 12345 server
 
+# (Terminal 3) Now we detect SSH connections an any port:
+[**] [1:9999999:1] Attention! Some bad guy wants to SSH into your network! [**] [Priority: 0] {TCP} 10.0.0.6:60131 -> 10.0.0.8:12345
+
 ```
 
 ### Stop
