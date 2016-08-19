@@ -119,7 +119,31 @@ This extension should showcase how a possible demo could look like. The story is
 
 
 ```bash
+# (Terminal 3) Attach to VNF container to monitor alerts
+docker exec -it mn.snort_vnf /bin/bash
+tail -f /snort-logs/alert
+
+# (Terminal 1) Try a normal SSH connection on port 22
+client ssh server
+
+# (Terminal 3) Output:
+[**] [1:9999998:1] Attention! Some bad guy wants to SSH into your network (tcp:22)! [**] [Priority: 0] {TCP} 10.0.0.6:37990 -> 10.0.0.8:22
+
+# (Terminal 1) Lets try SSH on another port
+server ncat -l 12345 & 
+client ssh -p 12345 server
+
+# (Terminal 3) No output! We don't detect it. Lets add a rule to our Snort config to do DPI-based detection
+vim rules/sonata.rules
+# uncomment last line:
+alert tcp any any -> any any (msg:"Attention! Some bad guy wants to SSH into your network!";content:"SSH-";sid:9999999;rev:1)
+# save, restart snort and start monitoring again
+./restart_snort.sh 
+tail -f /snort-logs/alert
+
+# (Terminal 1) Lets try SSH on another port again
 TBD
+
 ```
 
 ### Stop
