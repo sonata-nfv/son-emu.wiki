@@ -26,7 +26,7 @@ This example shows a very basic use case of the emulator. It does not use any pr
 sudo python src/emuvim/examples/sonata_y1_demo_topology_1.py
 
 # 2. (Terminal2) add start two containers in dc2
-son-emu-cli compute start -d dc2 -n client -i sonatanfv/sonata-empty-vnf
+son-emu-cli compute start -d dc1 -n client -i sonatanfv/sonata-empty-vnf
 son-emu-cli compute start -d dc2 -n server -i sonatanfv/sonata-empty-vnf
 
 # 3. (Terminal2) do the chain setup
