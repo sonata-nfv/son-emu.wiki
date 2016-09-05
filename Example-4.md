@@ -44,8 +44,8 @@ son-push http://127.0.0.1:5000 -D last
 (alternative: curl -X POST http://127.0.0.1:5000/instantiations -d "{}")
 
 # 4. (Terminal2) start additional probing containers (iperf3 client and server)
-son-emu-cli compute start -d dc2 -n client -i sonatanfv/sonata-iperf3-vnf
-son-emu-cli compute start -d dc2 -n server -i sonatanfv/sonata-iperf3-vnf
+son-emu-cli compute start -d dc2 -n client -i sonatanfv/son-emu-sap
+son-emu-cli compute start -d dc2 -n server -i sonatanfv/son-emu-sap
 
 # 5. (Terminal2) check if all containers are up
 son-emu-cli compute list
