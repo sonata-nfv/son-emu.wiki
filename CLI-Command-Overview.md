@@ -15,10 +15,11 @@ This page summarized available son-emu-cli commands.
 | `son-emu-cli compute list` | List info about all running containers |
 | `son-emu-cli compute status -d DC1 -n vnf1` | Get status info of vnf1  |
 |`son-emu-cli compute xterm vnf1 vnf2`| start an xterm window that attaches to the CLI of the vnf docker container|
-|||
+| --- | --- |
 | `son-emu-cli network`| |
 | `son-emu-cli network add -src vnf1:intf1 -dst vnf2:intf2 -w delay` | Setup a directional path from vnf1, interface 1 to vnf2, interface 2 (this sets the openflow entries in the datacenters' switches accordingly). Calculates the shortest path with metric specified in -w (should be given as Link parameter during topology definition) |
 | `son-emu-cli network add -src vnf1:intf1 -dst vnf2:intf2 -b` | Setup a bidirectional path from vnf1, interface 1 to vnf2, interface 2 (this sets the openflow entries in the datacenters' switches accordingly). |
+| --- | --- |
 | `son-emu-cli monitor` ||
 | `son-emu-cli monitor setup_metric -vnf vnf1:intf1 --metric tx_packets` | Initializes son-emu to export port statistics of vnf 'vnf1', interface 'intf1' to a Prometheus push gateway. Possible metrics: tx_bytes, rx_bytes, rx_packets, tx_packets|
 | `son-emu-cli monitor stop_metric -vnf vnf1:intf1 --metric tx_packets` | Stops the export of previously started metrics|
