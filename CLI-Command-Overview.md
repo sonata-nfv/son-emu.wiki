@@ -14,7 +14,7 @@ This page summarized available son-emu-cli commands.
 | `son-emu-cli compute stop -d DC1 -n vnf1` | Stop container vnf1 |
 | `son-emu-cli compute list` | List info about all running containers |
 | `son-emu-cli compute status -d DC1 -n vnf1` | Get status info of vnf1  |
-|`son-emu-cli compute xterm vnf1 vnf2`| start an xterm window that attaches to the CLI of the vnf docker container|
+|`son-emu-cli compute xterm vnf1 vnf2`| start an xterm window that attaches to the CLI of the vnf docker container (does not work yet when accessing son-emu running in an isolated VM)|
 | --- | --- |
 | `son-emu-cli network`| |
 | `son-emu-cli network add -src vnf1:intf1 -dst vnf2:intf2 -w delay` | Setup a directional path from vnf1, interface 1 to vnf2, interface 2 (this sets the openflow entries in the datacenters' switches accordingly). Calculates the shortest path with metric specified in -w (should be given as Link parameter during topology definition) |
