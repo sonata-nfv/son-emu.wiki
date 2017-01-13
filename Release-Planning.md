@@ -1,4 +1,4 @@
-## [DONE] Release (end-2016):
+## [DONE] Release (2016-12):
 
 * SONATA dummy gatekeeper: Shutdown-service
 * SONATA dummy gatekeeper: VNFD resource limit support
