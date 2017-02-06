@@ -18,6 +18,12 @@
 * son-emu dashboard that visualizes the emulator state (datacenters and running containers)
 * ...
 
+
+## [UPCOMING] Release (2017-XX)
+
+* OpenStack-like API endpoints (Heat, Nova, Neutron, Keystone, Glance) to use the emulator with existing MANO systems
+* ...
+
 ## Planned releases:
 
 * TBD
