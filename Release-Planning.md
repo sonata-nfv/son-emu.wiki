@@ -9,7 +9,7 @@
 * Minor bug fixes
 
 
-## [UPCOMMING] Release (2017-01)
+## [DONE] Release (2017-01)
 
 * Xterm auto-start for son-emu-cli
 * The son-emu REST API returns the names of connected interfaces of a deployed VNF
