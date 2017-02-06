@@ -11,6 +11,10 @@
 
 ## [UPCOMMING] Release (2017-01)
 
+* Xterm auto-start for son-emu-cli
+* The son-emu REST API returns the names of connected interfaces of a deployed VNF
+* REST API extension to monitor service resources
+* Moved to latest Docker client APIs 
 * son-emu dashboard that visualizes the emulator state (datacenters and running containers)
 * ...
 
