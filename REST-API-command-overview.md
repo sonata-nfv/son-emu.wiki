@@ -61,7 +61,7 @@ Monitor the counters of a specific flow
 ### Parameters:
 * `vnf_name`: name of the VNF to be monitored
 * `vnf_interface`: name of the VNF interface to be monitored
-* `metric`: tx_bytes, rx_bytes, tx_packets, rx_packets
+* `metric`: [tx_bytes, rx_bytes, tx_packets, rx_packets]
 * `cookie`: specific identifier of flows to monitor
 
 return: message string indicating if the monitor action is successful or not
