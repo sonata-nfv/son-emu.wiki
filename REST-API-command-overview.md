@@ -29,7 +29,7 @@ Add or remove chains between VNFs. These chain links are implemented as flow ent
 * `bidirectional`: boolean value if the link needs to be implemented from src to dst and back
 * `cookie`: cookie value, identifier of the flow entry to be installed.
 * `priority`: integer indicating the priority of the flow entry
-* `skip_vlan_tag`: boolean to indicate whether a new vlan tag should be created for this chain
+* `skip_vlan_tag`: boolean to indicate whether a new vlan tag should be created for this chain, and added to the virtual switch port.
 * `monitor`: boolean to indicate whether a new vlan tag should be created for this chain
 * `monitor_placement`: 'tx'=place the monitoring flowrule at the beginning of the chain, 'rx'=place at the end of the chain
 
