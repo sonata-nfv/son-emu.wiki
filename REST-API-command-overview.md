@@ -6,7 +6,16 @@ This page gives an overview of implemented REST API commands.
 * `/restapi/compute`
 * `/restapi/compute/<dc_label>`
 * `/restapi/compute/<dc_label>/<compute_name>`
-* `/restapi/compute/<dc_label>/<compute_name>/<resource>/<value>`
+* `/restapi/compute/resources/<dc_label>/<compute_name>`
+Control the resource allocation of docker containers, using the same parameters as the docker update command:
+[docker HTTP API](https://docker-py.readthedocs.io/en/stable/api.html#module-docker.api.container)
+
+ * methods: `PUT`
+
+ * parameters: `blkio_weight`, `cpu_period`, `cpu_quota`, `cpu_shares`, `cpuset_cpus`,
+                        `cpuset_mems`, `mem_limit`, `mem_reservation`, `memswap_limit`,
+                        `kernel_memory`, `restart_policy`
+
 * `/restapi/datacenter/<dc_label>`
 * `/restapi/datacenter`
 
