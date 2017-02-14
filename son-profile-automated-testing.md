@@ -38,7 +38,7 @@ To start the profiling:
 ```
 son-profile -c ped1.yml --no-generation  --no-display
 ```
-
+The test results are exported to a .yml file: `test_results.yml`
 The following command will also print the measured metrics in real-time while the test is executing:
 ```
 son-profile -c ped1.yml --no-generation 
