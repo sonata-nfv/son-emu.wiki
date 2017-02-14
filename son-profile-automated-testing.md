@@ -3,7 +3,7 @@ The service package is located in the sonata examples repository:
 [sonata-ovs-user-service-emu](https://github.com/sonata-nfv/son-examples/)
 
 
-* The service is first deployed on son-emu:
+1) The service is first deployed on son-emu:
 ```
 sudo python src/emuvim/examples/sonata_simple_topology.py
 ```
@@ -18,7 +18,7 @@ son-access -p emu push --upload sonata-ovs-user-service.son
 son-access -p emu push --deploy latest
 ```
 
-* In the service directory there are two example ped files:
+2) In the service directory there are two example ped files:
  * `ped1.yml`: Fixed resource allocation and varying load -> characterize the optimized resource allocation for a specific load.
  * `ped2.yml`: Varying resource allocation and maximized load -> characterize the maximum load for a specific resource allocation.
 
@@ -33,7 +33,7 @@ The metrics to be monitored are specified in a separate msd file which is refere
 The specified metrics are exported by son-emu and cAdvisor and gathered in a Prometheus database.
 Additionally, these metrics can be monitored in a Grafana web gui at http://\<son-emu-host\>:3000
 
-The service must be pre-deployed on son-emu before the profiling is started.
+3) The service must be pre-deployed on son-emu before the profiling is started.
 To start the profiling:
 ```
 son-profile -c ped1.yml --no-generation  --no-display
