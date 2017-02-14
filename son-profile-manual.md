@@ -31,7 +31,7 @@ The metrics to be monitored are specified in a separate msd file which is refere
  * `input_metrics: "msd_input.yml"`
  * `output_metrics: "msd_output.yml"`
 The specified metrics are exported by son-emu and cAdvisor and gathered in a Prometheus database.
-Additionally, these metrics can be monitored in a Grafana web gui at http://<son-emu-host>:3000
+Additionally, these metrics can be monitored in a Grafana web gui at http://\<son-emu-host\>:3000
 
 The service must be pre-deployed on son-emu before the profiling is started.
 To start the profiling:
