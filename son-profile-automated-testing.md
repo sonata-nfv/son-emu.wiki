@@ -1,6 +1,6 @@
 We use an example service that that deploys a OvS userspace switch.
 The service package is located in the sonata examples repository:
-[sonata-ovs-user-service-emu](https://github.com/sonata-nfv/son-examples/)
+[sonata-ovs-user-service-emu](https://github.com/sonata-nfv/son-examples/tree/master/service-projects/sonata-ovs-user-service-emu)
 
 
 1) The service is first deployed on son-emu:
