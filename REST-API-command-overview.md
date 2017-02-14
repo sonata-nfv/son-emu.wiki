@@ -15,6 +15,7 @@ Control the resource allocation of docker containers, using the same parameters 
  * parameters: `blkio_weight`, `cpu_period`, `cpu_quota`, `cpu_shares`, `cpuset_cpus`,
                         `cpuset_mems`, `mem_limit`, `mem_reservation`, `memswap_limit`,
                         `kernel_memory`, `restart_policy`
+ * _special_ parameters: `cpu_bw` (value between 0 and 1 to indicate the percentage of cpu time allocated to this vnf, cpu_quota is derived from this.)
 
 * `/restapi/datacenter/<dc_label>`
 * `/restapi/datacenter`
