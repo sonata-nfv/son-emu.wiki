@@ -5,7 +5,9 @@ This page gives an overview of implemented REST API commands.
 # Compute 
 * `/restapi/compute`
 * `/restapi/compute/<dc_label>`
+  * to be documented: list running containers instances
 * `/restapi/compute/<dc_label>/<compute_name>`
+  * to be documented: create and configure new container instances
 * `/restapi/compute/resources/<dc_label>/<compute_name>`
 Control the resource allocation of docker containers, using the same parameters as the docker update command:
 [docker HTTP API](https://docker-py.readthedocs.io/en/stable/api.html#module-docker.api.container)
