@@ -7,24 +7,109 @@ This page gives an overview of implemented REST API commands.
 
 #### GET
 
+* Request:
+```
+curl -X GET http://127.0.0.1:5001/restapi/datacenter
+```
+
+* Response
+```
+[
+    {
+        "internalname": "dc2",
+        "label": "datacenter2",
+        "metadata": {},
+        "n_running_containers": 0,
+        "switch": "dc2.s1"
+    },
+    {
+        "internalname": "dc3",
+        "label": "long_data_center_name3",
+        "metadata": {},
+        "n_running_containers": 0,
+        "switch": "dc3.s1"
+    },
+    {
+        "internalname": "dc1",
+        "label": "datacenter1",
+        "metadata": {},
+        "n_running_containers": 0,
+        "switch": "dc1.s1"
+    },
+    {
+        "internalname": "dc4",
+        "label": "datacenter4",
+        "metadata": {
+            "mydata": "we can also add arbitrary metadata to each DC"
+        },
+        "n_running_containers": 0,
+        "switch": "dc4.s1"
+    }
+]
+```
+
 ### `/restapi/datacenter/<dc_label>`
 
 #### GET
+
+* Request:
+```
+curl -X GET http://127.0.0.1:5001/restapi/datacenter
+```
+
+* Response
+```
+TBD
+```
 
 ## Compute 
 ### `/restapi/compute` and `/restapi/compute/<dc_label>`
 
 #### GET
-  * to be documented: list running containers instances
+* Request:
+```
+TBD
+```
+
+* Response
+```
+TBD
+```
 
 ### `/restapi/compute/<dc_label>/<compute_name>`
-  * to be documented: create and configure new container instances
 
 #### GET
+* Request:
+```
+TBD
+```
+
+* Response
+```
+TBD
+```
 
 #### PUT
+* Request:
+```
+TBD
+```
+
+* Response
+```
+TBD
+```
 
 #### DELETE
+* Request:
+```
+TBD
+```
+
+* Response
+```
+TBD
+```
 
 ### `/restapi/compute/resources/<dc_label>/<compute_name>`
 
