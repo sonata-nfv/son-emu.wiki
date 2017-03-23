@@ -218,7 +218,7 @@ curl -X GET http://127.0.0.1:5001/restapi/compute/cvim1/vnf1
 #### PUT
 * Request:
 ```
-curl -X PUT http://127.0.0.1:5001/restapi/compute/cvim1/new_vnf -d '{image="ubuntu"}'
+curl -X PUT http://127.0.0.1:5001/restapi/compute/cvim1/new_vnf -H 'Content-Type: application/json' -d '{"image":"ubuntu:trusty", "network":"(id=input,ip=10.0.0.1/24),(id=output,ip=20.0.0.1/24)"}'
 ```
 
 * Response
@@ -229,24 +229,32 @@ curl -X PUT http://127.0.0.1:5001/restapi/compute/cvim1/new_vnf -d '{image="ubun
     "cpu_shares": null,
     "cpuset": null,
     "datacenter": "cvim1",
-    "docker_network": "172.17.0.4",
+    "docker_network": "172.17.0.2",
     "flavor_name": "tiny",
-    "id": "dca6d09178501e6e30f6127e58b2062094168ba5ed4c967d73fd8d84374e146b",
+    "id": "35bc406b2751531e06e9a39ffc1e296a8f0da8faca898757b59184d1c8fb960c",
     "image": "ubuntu:trusty",
     "mem_limit": null,
     "memswap_limit": null,
     "name": "new_vnf",
     "network": [
         {
-            "dc_portname": "dc1.s1-eth3",
-            "intf_name": "new_vnf-eth0",
-            "ip": "10.0.0.6",
-            "mac": "7e:51:85:fd:6a:c9",
+            "dc_portname": "dc1.s1-eth1",
+            "intf_name": "input",
+            "ip": "10.0.0.1",
+            "mac": "e2:bf:6e:60:c2:99",
+            "status": "OK",
+            "up": true
+        },
+        {
+            "dc_portname": "dc1.s1-eth2",
+            "intf_name": "output",
+            "ip": "20.0.0.1",
+            "mac": "ea:85:23:61:7c:0b",
             "status": "OK",
             "up": true
         }
     ],
-    "short_id": "dca6d0917850",
+    "short_id": "35bc406b2751",
     "state": {
         "Dead": false,
         "Error": "",
@@ -254,10 +262,10 @@ curl -X PUT http://127.0.0.1:5001/restapi/compute/cvim1/new_vnf -d '{image="ubun
         "FinishedAt": "0001-01-01T00:00:00Z",
         "OOMKilled": false,
         "Paused": false,
-        "Pid": 15610,
+        "Pid": 19229,
         "Restarting": false,
         "Running": true,
-        "StartedAt": "2017-03-23T15:36:26.813598151Z",
+        "StartedAt": "2017-03-23T15:57:17.783687765Z",
         "Status": "running"
     }
 }
