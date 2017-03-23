@@ -2,33 +2,33 @@ The son-emu REST API endpoint is coded in `src/emuvim/rest/rest_api_endpoint.py`
 This REST API is mainly used by the `son-cli` tools to control a deployed service in `son-emu`.
 This page gives an overview of implemented REST API commands.
 
-# Datacenter
-## `/restapi/datacenter`
+## Datacenter
+### `/restapi/datacenter`
 
-### GET
+#### GET
 
-## `/restapi/datacenter/<dc_label>`
+### `/restapi/datacenter/<dc_label>`
 
-### GET
+#### GET
 
-# Compute 
-## `/restapi/compute` and `/restapi/compute/<dc_label>`
+## Compute 
+### `/restapi/compute` and `/restapi/compute/<dc_label>`
 
-### GET
+#### GET
   * to be documented: list running containers instances
 
-## `/restapi/compute/<dc_label>/<compute_name>`
+### `/restapi/compute/<dc_label>/<compute_name>`
   * to be documented: create and configure new container instances
 
-### GET
+#### GET
 
-### PUT
+#### PUT
 
-### DELETE
+#### DELETE
 
-## `/restapi/compute/resources/<dc_label>/<compute_name>`
+### `/restapi/compute/resources/<dc_label>/<compute_name>`
 
-### PUT
+#### PUT
 
 Control the resource allocation of docker containers, using the same parameters as the docker update command:
 [docker HTTP API](https://docker-py.readthedocs.io/en/stable/api.html#module-docker.api.container)
@@ -41,15 +41,15 @@ Control the resource allocation of docker containers, using the same parameters 
  * _special_ parameters: `cpu_bw` (value between 0 and 1 to indicate the percentage of cpu time allocated to this vnf, cpu_quota is derived from this.)
 
 
-# Network
-## `/restapi/network`
+## Network
+### `/restapi/network`
 Add or remove chains between VNFs. These chain links are implemented as flow entries in the emulated networks' SDN switches.
 
-### Actions:
+#### Actions:
 * `PUT`
 * `DELETE`
 
-### Parameters:
+#### Parameters:
 * `vnf_src_name`: VNF name of the source of the link
 * `vnf_dst_name`: VNF name of the destination of the link
 * `vnf_src_interface`: VNF interface name of the source of the link
@@ -65,12 +65,12 @@ Add or remove chains between VNFs. These chain links are implemented as flow ent
 
 return: message string indicating if the chain action is successful or not
 
-# Monitoring
+## Monitoring
 
-## `/restapi/monitor/interface`
+### `/restapi/monitor/interface`
 Monitor the counters of a VNF interface
 
-### Actions:
+#### Actions:
 * `PUT`
 * `DELETE`
 
@@ -81,14 +81,14 @@ Monitor the counters of a VNF interface
 
 return: message string indicating if the monitor action is successful or not
 
-## `/restapi/monitor/flow`
+### `/restapi/monitor/flow`
 Monitor the counters of a specific flow
 
-### Actions:
+#### Actions:
 * `PUT`
 * `DELETE`
 
-### Parameters:
+#### Parameters:
 * `vnf_name`: name of the VNF to be monitored
 * `vnf_interface`: name of the VNF interface to be monitored
 * `metric`: [tx_bytes, rx_bytes, tx_packets, rx_packets]
@@ -96,17 +96,17 @@ Monitor the counters of a specific flow
 
 return: message string indicating if the monitor action is successful or not
 
-## `/restapi/monitor/link`
+### `/restapi/monitor/link`
 Add or remove flow monitoring on chains between VNFs.
 These chain links are implemented as flow entries in the networks' SDN switches.
 The monitoring is an extra flow entry on top of the existing chain, with a specific match. (preserving the chaining)
 The counters of this new monitoring flow are exported
  
-### Actions:
+#### Actions:
 * `PUT`
 * `DELETE`
 
-### Parameters:
+#### Parameters:
 * `vnf_src_name`: VNF name of the source of the link
 * `vnf_dst_name`: VNF name of the destination of the link
 * `vnf_src_interface`: VNF interface name of the source of the link
