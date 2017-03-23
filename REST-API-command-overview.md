@@ -2,13 +2,34 @@ The son-emu REST API endpoint is coded in `src/emuvim/rest/rest_api_endpoint.py`
 This REST API is mainly used by the `son-cli` tools to control a deployed service in `son-emu`.
 This page gives an overview of implemented REST API commands.
 
+# Datacenter
+## `/restapi/datacenter`
+
+### GET
+
+## `/restapi/datacenter/<dc_label>`
+
+### GET
+
 # Compute 
-* `/restapi/compute`
-* `/restapi/compute/<dc_label>`
+## `/restapi/compute` and `/restapi/compute/<dc_label>`
+
+### GET
   * to be documented: list running containers instances
-* `/restapi/compute/<dc_label>/<compute_name>`
+
+## `/restapi/compute/<dc_label>/<compute_name>`
   * to be documented: create and configure new container instances
-* `/restapi/compute/resources/<dc_label>/<compute_name>`
+
+### GET
+
+### PUT
+
+### DELETE
+
+## `/restapi/compute/resources/<dc_label>/<compute_name>`
+
+### PUT
+
 Control the resource allocation of docker containers, using the same parameters as the docker update command:
 [docker HTTP API](https://docker-py.readthedocs.io/en/stable/api.html#module-docker.api.container)
 
@@ -18,9 +39,6 @@ Control the resource allocation of docker containers, using the same parameters 
                         `cpuset_mems`, `mem_limit`, `mem_reservation`, `memswap_limit`,
                         `kernel_memory`, `restart_policy`
  * _special_ parameters: `cpu_bw` (value between 0 and 1 to indicate the percentage of cpu time allocated to this vnf, cpu_quota is derived from this.)
-
-* `/restapi/datacenter/<dc_label>`
-* `/restapi/datacenter`
 
 
 # Network
