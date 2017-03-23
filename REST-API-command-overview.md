@@ -74,12 +74,95 @@ curl -X GET http://127.0.0.1:5001/restapi/datacenter/datacenter1
 #### GET
 * Request:
 ```
-TBD
+ curl -X GET http://127.0.0.1:5001/restapi/compute
 ```
 
 * Response
 ```
-TBD
+[
+    [
+        "vnf2",
+        {
+            "cpu_period": null,
+            "cpu_quota": -1,
+            "cpu_shares": null,
+            "cpuset": null,
+            "datacenter": "cvim1",
+            "docker_network": "172.17.0.3",
+            "flavor_name": "tiny",
+            "id": "41a22d8621a9de28f849df07141b491c47842f4b3238080558089e560ed37e42",
+            "image": "ubuntu",
+            "mem_limit": null,
+            "memswap_limit": null,
+            "name": "vnf2",
+            "network": [
+                {
+                    "dc_portname": "dc1.s1-eth2",
+                    "intf_name": "vnf2-eth0",
+                    "ip": "10.0.0.4",
+                    "mac": "ba:68:19:2e:f6:f9",
+                    "status": "MISSING",
+                    "up": false
+                }
+            ],
+            "short_id": "41a22d8621a9",
+            "state": {
+                "Dead": false,
+                "Error": "",
+                "ExitCode": 0,
+                "FinishedAt": "0001-01-01T00:00:00Z",
+                "OOMKilled": false,
+                "Paused": false,
+                "Pid": 15400,
+                "Restarting": false,
+                "Running": true,
+                "StartedAt": "2017-03-23T15:32:19.127081166Z",
+                "Status": "running"
+            }
+        }
+    ],
+    [
+        "vnf1",
+        {
+            "cpu_period": null,
+            "cpu_quota": -1,
+            "cpu_shares": null,
+            "cpuset": null,
+            "datacenter": "cvim1",
+            "docker_network": "172.17.0.2",
+            "flavor_name": "tiny",
+            "id": "48c52260319bf3142917e0df8301ed38f4ed13f939164448618db027f81e5c2b",
+            "image": "ubuntu",
+            "mem_limit": null,
+            "memswap_limit": null,
+            "name": "vnf1",
+            "network": [
+                {
+                    "dc_portname": "dc1.s1-eth1",
+                    "intf_name": "vnf1-eth0",
+                    "ip": "10.0.0.2",
+                    "mac": "7a:ee:4d:0d:3d:fa",
+                    "status": "MISSING",
+                    "up": false
+                }
+            ],
+            "short_id": "48c52260319b",
+            "state": {
+                "Dead": false,
+                "Error": "",
+                "ExitCode": 0,
+                "FinishedAt": "0001-01-01T00:00:00Z",
+                "OOMKilled": false,
+                "Paused": false,
+                "Pid": 15200,
+                "Restarting": false,
+                "Running": true,
+                "StartedAt": "2017-03-23T15:30:43.873147835Z",
+                "Status": "running"
+            }
+        }
+    ]
+]
 ```
 
 ### `/restapi/compute/<dc_label>/<compute_name>`
@@ -87,34 +170,108 @@ TBD
 #### GET
 * Request:
 ```
-TBD
+curl -X GET http://127.0.0.1:5001/restapi/compute/cvim1/vnf1
 ```
 
 * Response
 ```
-TBD
+{
+    "cpu_period": null,
+    "cpu_quota": -1,
+    "cpu_shares": null,
+    "cpuset": null,
+    "datacenter": "cvim1",
+    "docker_network": "172.17.0.2",
+    "flavor_name": "tiny",
+    "id": "48c52260319bf3142917e0df8301ed38f4ed13f939164448618db027f81e5c2b",
+    "image": "ubuntu",
+    "mem_limit": null,
+    "memswap_limit": null,
+    "name": "vnf1",
+    "network": [
+        {
+            "dc_portname": "dc1.s1-eth1",
+            "intf_name": "vnf1-eth0",
+            "ip": "10.0.0.2",
+            "mac": "7a:ee:4d:0d:3d:fa",
+            "status": "MISSING",
+            "up": false
+        }
+    ],
+    "short_id": "48c52260319b",
+    "state": {
+        "Dead": false,
+        "Error": "",
+        "ExitCode": 0,
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "OOMKilled": false,
+        "Paused": false,
+        "Pid": 15200,
+        "Restarting": false,
+        "Running": true,
+        "StartedAt": "2017-03-23T15:30:43.873147835Z",
+        "Status": "running"
+    }
+}
 ```
 
 #### PUT
 * Request:
 ```
-TBD
+curl -X PUT http://127.0.0.1:5001/restapi/compute/cvim1/new_vnf -d '{image="ubuntu"}'
 ```
 
 * Response
 ```
-TBD
+{
+    "cpu_period": null,
+    "cpu_quota": -1,
+    "cpu_shares": null,
+    "cpuset": null,
+    "datacenter": "cvim1",
+    "docker_network": "172.17.0.4",
+    "flavor_name": "tiny",
+    "id": "dca6d09178501e6e30f6127e58b2062094168ba5ed4c967d73fd8d84374e146b",
+    "image": "ubuntu:trusty",
+    "mem_limit": null,
+    "memswap_limit": null,
+    "name": "new_vnf",
+    "network": [
+        {
+            "dc_portname": "dc1.s1-eth3",
+            "intf_name": "new_vnf-eth0",
+            "ip": "10.0.0.6",
+            "mac": "7e:51:85:fd:6a:c9",
+            "status": "OK",
+            "up": true
+        }
+    ],
+    "short_id": "dca6d0917850",
+    "state": {
+        "Dead": false,
+        "Error": "",
+        "ExitCode": 0,
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "OOMKilled": false,
+        "Paused": false,
+        "Pid": 15610,
+        "Restarting": false,
+        "Running": true,
+        "StartedAt": "2017-03-23T15:36:26.813598151Z",
+        "Status": "running"
+    }
+}
 ```
 
 #### DELETE
 * Request:
 ```
-TBD
+curl -X DELETE http://127.0.0.1:5001/restapi/compute/cvim1/vnf1
 ```
 
 * Response
 ```
-TBD
+true
 ```
 
 ### `/restapi/compute/resources/<dc_label>/<compute_name>`
