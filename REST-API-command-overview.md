@@ -54,12 +54,18 @@ curl -X GET http://127.0.0.1:5001/restapi/datacenter
 
 * Request:
 ```
-curl -X GET http://127.0.0.1:5001/restapi/datacenter
+curl -X GET http://127.0.0.1:5001/restapi/datacenter/datacenter1
 ```
 
 * Response
 ```
-TBD
+{
+    "internalname": "dc1",
+    "label": "datacenter1",
+    "metadata": {},
+    "n_running_containers": 0,
+    "switch": "dc1.s1"
+}
 ```
 
 ## Compute 
