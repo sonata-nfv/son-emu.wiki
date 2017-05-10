@@ -27,6 +27,6 @@ Allow connections from remote hosts (<IP_of_VM>) to the Xserver on the host.
 * Windows:  
 An X server needs to be running, eg. Xming Server  
 The ip address of the SONATA VM must be allowed to connect to Xming by adding the ip to: `C:\Program Files\xming\X0.hosts`
-* Linux: 
-`xhost +` (allow connections from all)
-`xhost +<IP_of_VM>` (only allow specific IP)
+* Linux:   
+`xhost +` (allow connections from all)  
+`xhost +<IP_of_VM>` (only allow specific IP)  
