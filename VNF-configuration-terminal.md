@@ -16,7 +16,7 @@ In order to execute CLI commands inside a deployed Docker VNF in son-emu, differ
 xterm windows can be forwarded using X11. The detailed configuration is described below.
 
 ## X11 settings for forwarding xterm 
-In case the SONATA SDK is running in a VM, the xterm window can be forwarded to the host using X11.
+In case the SONATA SDK is running in a VM, the xterm window can be forwarded to the host using X11. This way an xterm can be started from the son-emu dashboard web interface.
 
 ### SONATA SDK VM settings:
 X11 needs to be directed to the IP address of the host, by setting the `DISPLAY` environment variable.  
@@ -30,3 +30,8 @@ The ip address of the SONATA VM must be allowed to connect to Xming by adding th
 * Linux:   
 `xhost +` (allow connections from all)  
 `xhost +<IP_of_VM>` (only allow specific IP)  
+
+### SSH terminal
+When accessing the SONATA SDK VM via SSH, X11 can be allowed by using:
+`ssh -X <IP_of_VM> ...`  
+or via Putty: activate X11 Forwarding in the connection -> SSH -> X11 settings. 
