@@ -32,6 +32,6 @@ The ip address of the SONATA VM must be allowed to connect to Xming by adding th
 `xhost +<IP_of_VM>` (only allow specific IP)  
 
 ### SSH terminal
-When accessing the SONATA SDK VM via SSH, X11 can be allowed by using:
+When accessing the SONATA SDK VM via SSH, X11 can be allowed by using:  
 `ssh -X <IP_of_VM> ...`  
 or via Putty: activate X11 Forwarding in the connection -> SSH -> X11 settings. 
