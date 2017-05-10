@@ -378,3 +378,14 @@ The counters of this new monitoring flow are exported
 * `metric`: tx_packet_rate, tx_byte_rate, rx_packet_rate, rx_byte_rate
 
 return: message string indicating if the chain action is successful or not
+
+### `/restapi/monitor/term`
+
+ 
+#### Actions:
+* `GET`
+
+#### Parameters:
+* `vnf_list`: list of the VNF names for which a terminal needs to be started. The correct Xserver settings are needed (see [[Xserver settings]]).
+
+return: message string indicating if the chain action is successful or not
