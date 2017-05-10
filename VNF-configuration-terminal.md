@@ -15,7 +15,7 @@ In order to execute CLI commands inside a deployed Docker VNF in son-emu, differ
 * By double-clicking on a VNF in the son-emu dashboard, a call to the son-emu REST api described above is done.  
 xterm windows can be forwarded using X11. The detailed configuration is described below.
 
-## X11 settings for forwarding xterm 
+## X11 settings for forwarding xterm windows
 In case the SONATA SDK is running in a VM, the xterm window can be forwarded to the host using X11. This way an xterm can be started from the son-emu dashboard web interface.
 
 ### SONATA SDK VM settings:
