@@ -386,6 +386,6 @@ return: message string indicating if the chain action is successful or not
 * `GET`
 
 #### Parameters:
-* `vnf_list`: list of the VNF names for which a terminal needs to be started. The correct Xserver settings are needed (see [[VNF configuration terminal]]).
+* `vnf_list`: list of the VNF names for which a terminal needs to be started. The xterm window can be forwarded using X11 (see [[VNF configuration terminal]]).
 
 return: message string indicating if the chain action is successful or not
