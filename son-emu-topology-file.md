@@ -22,7 +22,7 @@ sdkg1 = SonataDummyGatekeeperEndpoint("0.0.0.0", 5000, deploy_sap=True, auto_dep
 #### Optional flags
 * `deploy_sap` when set to `True`, each connection point (SAP) in the NSD is deployed according to its defined type:
   * `internal` : deployed as a dedicated Docker VNF, chained to the VNFs as defined in the NSD.
-  * `external` : deployed as a virtual interface on the `son-emu` host. NAT rules are installed using iptables, which make it possible to connect this interface and the service's endpoint to the outside world (eg. to connect a traffic generating process).
+  * `external` : deployed as a virtual interface on the `son-emu` host. NAT rules are installed using iptables, which make it possible to connect this interface and the service's endpoint to the outside world (eg. to connect a traffic generating process, running on the host).
   * `management`: as defined by the `docker_management` flag (see below)
 
 * `auto_deploy` when set to `True`, each pushed service package will automatically be deployed (this avoids the need to explicitly ask the dummy gatekeeper to deploy the latest pushed package).
