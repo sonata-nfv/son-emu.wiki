@@ -321,6 +321,14 @@ Add or remove chains between VNFs. These chain links are implemented as flow ent
 
 return: message string indicating if the chain action is successful or not
 
+### `/restapi/network/d3jsgraph`
+
+#### Actions:
+* `GET`
+
+return: placement graph in json format, compatible with the 3djs library. The graph describes the connected infrastructure nodes (datacenter and switches) and the deployed VNF nodes.
+
+
 ## Monitoring
 
 ### `/restapi/monitor/interface`
