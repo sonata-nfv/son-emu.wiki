@@ -2,7 +2,7 @@
 This page summarized available son-emu-cli commands.
 
 | Command/Example | Description |
-| --- | --- | --- |
+| --- | --- | 
 | `son-emu-cli datacenter` | | 
 | `son-emu-cli datacenter list` | List all data centers of running topology | 
 | `son-emu-cli datacenter status -d <dc-label>` | Get status data of DC <dc-label> | 
