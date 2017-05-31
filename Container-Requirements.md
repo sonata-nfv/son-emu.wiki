@@ -22,7 +22,8 @@ RUN	apt-get update && apt-get install -y \
 	iproute
 
 # set entry point for emulator gatekeeper
-ENV SON_EMU_CMD "echo Hello World!"
+ENV SON_EMU_CMD "echo 'Hello World!'"
+ENV SON_EMU_CMD_STOP "echo 'Stopping the container now.'"
 
 CMD /bin/bash
 ```
