@@ -7,6 +7,7 @@ The container should **not** have an entrypoint that _blocks_ e.g. that directly
 
 ```
 ENV SON_EMU_CMD ./my_start_command
+ENV SON_EMU_CMD_STOP ./my_stop_command
 ```
 
 ## Example
