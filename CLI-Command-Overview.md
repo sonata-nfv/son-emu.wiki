@@ -37,7 +37,9 @@ optional arguments:
                         Name of container image to be used e.g. 'ubuntu:trusty'
   --dcmd DOCKER_COMMAND, -c DOCKER_COMMAND
                         Startup command of the container e.g. './start.sh'
-  --net NETWORK         Network properties of a compute instance e.g.           '(id=input,ip=10.0.10.3/24),(id=output,ip=10.0.10.4/24)' for multiple interfaces.
+  --net NETWORK         Network properties of a compute instance 
+                        e.g. '(id=input,ip=10.0.10.3/24),(id=output,ip=10.0.10.4/24)' 
+                        for multiple interfaces.
   --endpoint ENDPOINT, -e ENDPOINT
                         REST API endpoint of son-emu (default:http://127.0.0.1:5001)
 ```
