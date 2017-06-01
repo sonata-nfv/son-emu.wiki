@@ -1,12 +1,49 @@
 
 This page summarized available son-emu-cli commands.
 
+## son-emu-cli datacenter
+
+```
+positional arguments:
+  {list,status}         Action to be executed.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --datacenter DATACENTER, -d DATACENTER
+                        Data center to which the command should be applied.
+  --endpoint ENDPOINT, -e ENDPOINT
+                        REST API endpoint of son-emu
+                        (default:http://127.0.0.1:5001)
+```
+
 | Command/Example | Description |
 | --- | --- | 
-| `son-emu-cli datacenter` | | 
 | `son-emu-cli datacenter list` | List all data centers of running topology | 
 | `son-emu-cli datacenter status -d <dc-label>` | Get status data of DC <dc-label> | 
-| `son-emu-cli compute` |  |
+
+## son-emu-cli compute
+```
+positional arguments:
+  {start,stop,list,status,xterm}
+                        Action to be executed.
+  vnf_names             vnf names to open an xterm for
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --datacenter DATACENTER, -d DATACENTER
+                        Data center to which the command should be applied.
+  --name NAME, -n NAME  Name of compute instance e.g. 'vnf1'.
+  --image IMAGE, -i IMAGE
+                        Name of container image to be used e.g. 'ubuntu:trusty'
+  --dcmd DOCKER_COMMAND, -c DOCKER_COMMAND
+                        Startup command of the container e.g. './start.sh'
+  --net NETWORK         Network properties of a compute instance e.g.           '(id=input,ip=10.0.10.3/24),(id=output,ip=10.0.10.4/24)' for multiple interfaces.
+  --endpoint ENDPOINT, -e ENDPOINT
+                        REST API endpoint of son-emu (default:http://127.0.0.1:5001)
+```
+
+| Command/Example | Description |
+| --- | --- | 
 | `son-emu-cli compute start -d DC1 -n vnf1` | Start a container vnf1 in DC1, returns the status info of the container |
 | `son-emu-cli compute start -d DC1 -n vnf1 -i firewall -c ./start.sh ` | start Docker image 'firewall' with startup script './start.sh' ' |
 | `son-emu-cli compute start -d DC1 -n vnf1 --image ubuntu --net '(id=input,ip=10.0.0.123/8)'` | More options: define id, ip per interface (eg. specify interface options defined in descriptor) |
