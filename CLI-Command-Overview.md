@@ -17,7 +17,7 @@ This page summarized available son-emu-cli commands.
 |`son-emu-cli compute xterm vnf1 vnf2`| start an xterm window that attaches to the CLI of the vnf docker container (does not work yet when accessing son-emu running in an isolated VM)|
 | --- | --- |
 | `son-emu-cli network`| |
-| `son-emu-cli network add -src vnf1:intf1 -dst vnf2:intf2 -w delay` | Setup a directional path from vnf1, interface 1 to vnf2, interface 2 (this sets the openflow entries in the datacenters' switches accordingly). Calculates the shortest path with metric specified in -w (should be given as Link parameter during topology definition) |
+| `son-emu-cli network add -src vnf1:intf1 -dst vnf2:intf2 ` | Setup a directional path from vnf1, interface 1 to vnf2, interface 2. This calculates the shortest path and sets the OpenFlow entries in the datacenters' switches accordingly.  |
 | `son-emu-cli network add -src vnf1:intf1 -dst vnf2:intf2 -b` | Setup a bidirectional path from vnf1, interface 1 to vnf2, interface 2 (this sets the openflow entries in the datacenters' switches accordingly). |
 | --- | --- |
 | `son-emu-cli monitor` ||
