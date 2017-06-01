@@ -306,6 +306,7 @@ Add or remove chains between VNFs. These chain links are implemented as flow ent
 * `DELETE`
 
 #### Parameters:
+(can be given as parameters in the URL or as JSON payload)
 * `vnf_src_name`: VNF name of the source of the link
 * `vnf_dst_name`: VNF name of the destination of the link
 * `vnf_src_interface`: VNF interface name of the source of the link
@@ -339,6 +340,7 @@ Monitor the counters of a VNF interface.
 * `DELETE`
 
 ### Parameters:
+(can be given as parameters in the URL or as JSON payload)
 * `vnf_name`: name of the VNF to be monitored
 * `vnf_interface`: name of the VNF interface to be monitored
 * `metric`: [tx_bytes, rx_bytes, tx_packets, rx_packets]
@@ -352,7 +354,8 @@ Monitor the counters of a specific flow.
 * `PUT`
 * `DELETE`
 
-#### Parameters:
+#### Parameters: 
+(can be given as parameters in the URL or as JSON payload)
 * `vnf_name`: name of the VNF to be monitored
 * `vnf_interface`: name of the VNF interface to be monitored
 * `metric`: [tx_bytes, rx_bytes, tx_packets, rx_packets]
@@ -371,6 +374,7 @@ The counters of this new monitoring flow are exported.
 * `DELETE`
 
 #### Parameters:
+(can be given as parameters in the URL or as JSON payload)
 * `vnf_src_name`: VNF name of the source of the link
 * `vnf_dst_name`: VNF name of the destination of the link
 * `vnf_src_interface`: VNF interface name of the source of the link
@@ -394,6 +398,7 @@ return: message string indicating if the chain action is successful or not
 * `GET`
 
 #### Parameters:
+(can be given as parameters in the URL or as JSON payload)
 * `vnf_list`: list of the VNF names for which a terminal needs to be started. The xterm window can be forwarded using X11 (see [[VNF configuration terminal]]).
 
 return: message string indicating if the chain action is successful or not
