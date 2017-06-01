@@ -332,7 +332,7 @@ return: placement graph in json format, compatible with the 3djs library. The gr
 ## Monitoring
 
 ### `/restapi/monitor/interface`
-Monitor the counters of a VNF interface
+Monitor the counters of a VNF interface.
 
 #### Actions:
 * `PUT`
@@ -346,7 +346,7 @@ Monitor the counters of a VNF interface
 return: message string indicating if the monitor action is successful or not
 
 ### `/restapi/monitor/flow`
-Monitor the counters of a specific flow
+Monitor the counters of a specific flow.
 
 #### Actions:
 * `PUT`
@@ -363,8 +363,8 @@ return: message string indicating if the monitor action is successful or not
 ### `/restapi/monitor/link`
 Add or remove flow monitoring on chains between VNFs.
 These chain links are implemented as flow entries in the networks' SDN switches.
-The monitoring is an extra flow entry on top of the existing chain, with a specific match. (preserving the chaining)
-The counters of this new monitoring flow are exported
+The monitoring is an extra flow entry on top of an existing chain, with a specific match (preserving the chaining).
+The counters of this new monitoring flow are exported.
  
 #### Actions:
 * `PUT`
