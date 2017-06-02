@@ -9,7 +9,7 @@ docker pull sonatanfv/sonata-snort-ids-vnf
 
 ```bash
 # 1. package the service-project from the son-examples repository
-son-package --project sonata-snort-service -n sonata-snort-service
+son-package --project sonata-vtc-service-emu -n sonata-vtc-service
 ```
 Note: Download and package the example service like described [here](https://github.com/sonata-nfv/son-examples#packaging).
 
