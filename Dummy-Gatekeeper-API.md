@@ -12,3 +12,8 @@ To push a package to the emulator:
 `son-access config --platform_id emu --new --url http://127.0.0.1:5000 --default`
 
 3) Push the package: `son-access -p emu push --upload sonata-service.son`
+
+4) Deploy the latest pushed package: `son-access -p emu push --deploy latest`  
+This last step can be omitted if the Dummy Gatekeeper is configured to automatically deploy pushed package, see explanation of the `auto_deploy` flag [here](https://github.com/sonata-nfv/son-emu/wiki/son-emu-topology-file).
+
+
