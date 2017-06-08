@@ -25,17 +25,18 @@ Deploy Snort IDS service package (from `son-examples`), manually start additiona
 ```
 
 ### Step-by-step example:
+Alternative for step 2-3: use the son-access tool: 
+see [here](https://github.com/sonata-nfv/son-emu/wiki/Dummy-Gatekeeper-API)
+
 ```bash
 # 1. (Terminal1) start the demo topology
 sudo python src/emuvim/examples/sonata_y1_demo_topology_1.py
 
 # 2. (Terminal2) push snort service package to dummy gatekeeper
-son-push http://127.0.0.1:5000 -U sonata-snort-service.son 
-(alternative: curl -i -X POST -F package=@sonata-snort-service.son http://127.0.0.1:5000/packages)
+curl -i -X POST -F package=@sonata-snort-service.son http://127.0.0.1:5000/packages
 
 # 3. (Terminal2) instantiate snort service
-son-push http://127.0.0.1:5000 -D last
-(alternative: curl -X POST http://127.0.0.1:5000/instantiations -d "{}")
+curl -X POST http://127.0.0.1:5000/instantiations -d "{}"
 
 # 4. (Terminal2) start additional probing containers (iperf3 client and server)
 son-emu-cli compute start -d dc2 -n client -i sonatanfv/sonata-iperf3-vnf
