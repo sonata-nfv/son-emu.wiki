@@ -1,7 +1,8 @@
+### Use the Dummy Gatekeeper's API directly to push a package to the emulator
 moved to: [Repository](https://github.com/sonata-nfv/son-emu/tree/master/src/emuvim/api/sonata)
 
 
-## Use the SONATA toolset to push a package to the emulator
+### Use the SONATA toolset to push a package to the emulator
 The REST API of the Dummy Gatekeeper can be used to deploy a SONATA service package.
 The `son-access` tool has a feature to push a SONATA service package either to a SONATA MANO platform or to the `son-emu` emulator in the SDK environment.
 To push a package to the emulator:
