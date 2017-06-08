@@ -34,12 +34,12 @@ Note: Download and package the example service like described [here](https://git
 sudo python src/emuvim/examples/sonata_y1_demo_topology_1.py
 
 # 2. (Terminal2) push empty service package to dummy gatekeeper
-son-push http://127.0.0.1:5000 -U sonata-empty-service.son 
-(alternative: curl -i -X POST -F package=@sonata-empty-service.son http://127.0.0.1:5000/packages)
+curl -i -X POST -F package=@sonata-empty-service.son http://127.0.0.1:5000/packages
 
 # 3. (Terminal2) instantiate snort service
-son-push http://127.0.0.1:5000 -D last
-(alternative: curl -X POST http://127.0.0.1:5000/instantiations -d "{}")
+curl -X POST http://127.0.0.1:5000/instantiations -d "{}"
+
+(alternative for step 2-3: use the son-access tool: see https://github.com/sonata-nfv/son-emu/wiki/Dummy-Gatekeeper-API
 
 # 4. (Terminal2) check if all containers are up
 son-emu-cli compute list
