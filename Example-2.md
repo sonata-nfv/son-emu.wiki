@@ -22,6 +22,7 @@ Deploy SONATA empty service package (from `son-examples`) and check if the conta
 Note: Download and package the example service like described [here](https://github.com/sonata-nfv/son-examples#packaging).
 
 ### Setup:
+
 ```
 +--------+     +-------+     +--------+
 |  vnf1  <-----> vnf2  <----->  vnf3  |
@@ -29,6 +30,9 @@ Note: Download and package the example service like described [here](https://git
 ```
 
 ### Step-by-step example:
+Alternative for step 2-3: use the son-access tool: 
+see [here](https://github.com/sonata-nfv/son-emu/wiki/Dummy-Gatekeeper-API)
+
 ```bash
 # 1. (Terminal1) start the demo topology
 sudo python src/emuvim/examples/sonata_y1_demo_topology_1.py
@@ -38,8 +42,6 @@ curl -i -X POST -F package=@sonata-empty-service.son http://127.0.0.1:5000/packa
 
 # 3. (Terminal2) instantiate snort service
 curl -X POST http://127.0.0.1:5000/instantiations -d "{}"
-
-(alternative for step 2-3: use the son-access tool: see https://github.com/sonata-nfv/son-emu/wiki/Dummy-Gatekeeper-API
 
 # 4. (Terminal2) check if all containers are up
 son-emu-cli compute list
