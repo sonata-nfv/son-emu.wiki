@@ -2,4 +2,4 @@ Son-emu was created to support network service developers to locally prototype a
 
 The following figure shows the scope of our solution and its mapping to the ETSI NFV reference architecture in which it replaces the network function virtualisation infrastructure (NFVI) and the virtualised infrastructure manager (VIM). The design of son-emu is based on a tool called Containernet which extends the well-known Mininet emulation framework and allows us to use standard Docker containers as VNFs within the emulated network. It also allows adding and removing containers from the emulated network at runtime which is not possible in Mininet. This concept allows us to use the emulator like a cloud infrastructure in which we can start and stop compute resources (in the form of containers) at any point in time. Containernet is developed by Paderborn University and is publicly available on [GitHub](https://github.com/containernet/containernet).
 
-[image]
+![ETSI mapping](img/Son-emu-etsi-mapping.png)
