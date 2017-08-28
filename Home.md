@@ -22,3 +22,8 @@ If you use son-emu for your research and/or other publications, please cite the 
 doi: 10.1109/NFV-SDN.2016.7919490
   * Link: http://ieeexplore.ieee.org/document/7919490/
   * Pre-print: http://arxiv.org/abs/1606.05995
+
+## Work based on `son-emu`
+
+* TODO references to demos/papers
+
