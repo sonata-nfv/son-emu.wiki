@@ -23,6 +23,13 @@ doi: 10.1109/NFV-SDN.2016.7919490
   * Link: http://ieeexplore.ieee.org/document/7919490/
   * Pre-print: http://arxiv.org/abs/1606.05995
 
+## Tutorials
+
+* [Containernet and SONATA Emulator demo/tutorial](https://github.com/sonata-nfv/son-tutorials/tree/master/upb-containernet-emulator-summerschool-demo) (Summerschool 2017, Karlstad, Sweden)
+* [SONATA Emulator to MANO integration demo](https://github.com/sonata-nfv/son-tutorials/tree/master/upb-emulator-mano-integration-demo) (IEEE NetSoft 2017, Bologna, Italy)
+
+
+
 ## Videos
 
 * [Demo: A Flexible Multi-PoP Infrastructure Emulator for Carrier-grade MANO Systems](https://youtu.be/pFL9wDNOBho)
@@ -30,7 +37,6 @@ doi: 10.1109/NFV-SDN.2016.7919490
 * [son-emu controlled by OSM (tech. preview)](https://youtu.be/6wo0B630ir0)
 * [Demo: SONATA SDK Y1 review](https://youtu.be/e6pgP-utSeE)
 * [son-emu installation (2016, outdated)](https://youtu.be/e6pgP-utSeE)
-
 
 ## Work based on `son-emu`
 
