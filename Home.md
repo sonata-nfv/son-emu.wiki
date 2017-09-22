@@ -23,6 +23,15 @@ doi: 10.1109/NFV-SDN.2016.7919490
   * Link: http://ieeexplore.ieee.org/document/7919490/
   * Pre-print: http://arxiv.org/abs/1606.05995
 
+## Videos
+
+* [Demo: A Flexible Multi-PoP Infrastructure Emulator for Carrier-grade MANO Systems](https://youtu.be/pFL9wDNOBho)
+* [Talk: SONATA SDK: Rapid prototyping of network services using an integrated DevOps toolchain](https://youtu.be/ncj2llNZ6qg)
+* [son-emu controlled by OSM (tech. preview)](https://youtu.be/6wo0B630ir0)
+* [Demo: SONATA SDK Y1 review](https://youtu.be/e6pgP-utSeE)
+* [son-emu installation (2016, outdated)](https://youtu.be/e6pgP-utSeE)
+
+
 ## Work based on `son-emu`
 
 * M. Peuster, H. Karl, and S. v. Rossem: MeDICINE: Rapid Prototyping of Production-Ready Network Services in Multi-PoP Environments. IEEE Conference on Network Function Virtualization and Software Defined Networks (NFV-SDN), Palo Alto, CA, USA, pp. 148-153. doi: 10.1109/NFV-SDN.2016.7919490. (2016)
