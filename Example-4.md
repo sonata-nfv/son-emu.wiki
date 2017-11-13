@@ -1,3 +1,7 @@
+## Attention
+
+This example is deprecated since no working vTC VNF for Docker containers is available anymore.
+
 ## Preparation
 
 ```bash
