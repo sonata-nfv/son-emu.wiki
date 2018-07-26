@@ -1,7 +1,7 @@
 # REST API
 
-The son-emu REST API endpoint is coded in `src/emuvim/rest/rest_api_endpoint.py` 
-This REST API is mainly used by the `son-cli` tools to control a deployed service in `son-emu`.
+The son-emu/vim-emu REST API endpoint is coded in `src/emuvim/rest/rest_api_endpoint.py` 
+This REST API is mainly used by the `son-cli` tools to control a deployed service in son-emu/vim-emu.
 This page gives an overview of implemented REST API commands.
 
 ## Datacenter
@@ -411,7 +411,7 @@ Use the Dummy Gatekeeper's API directly to push a package to the emulator: [Repo
 
 ## Use the SONATA toolset to push a package to the emulator
 The REST API of the Dummy Gatekeeper can be used to deploy a SONATA service package.
-The `son-access` tool has a feature to push a SONATA service package either to a SONATA MANO platform or to the `son-emu` emulator in the SDK environment.
+The `son-access` tool has a feature to push a SONATA service package either to a SONATA MANO platform or to the `son-emu/vim-emu` emulator in the SDK environment.
 To push a package to the emulator:
 1) Initialize a workspace: `son-workspace --init` 
 
