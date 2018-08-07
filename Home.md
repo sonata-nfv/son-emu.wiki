@@ -12,6 +12,8 @@ A short demo that showcases son-emu/vim-emu together with its dummy gatekeeper i
 2. [[Architecture]]
 3. [[APIs]]
 4. [[Usage]]
+    * [Example 1: Manually started VNFs](https://github.com/sonata-nfv/son-emu/wiki/Example-1)
+    * [Example 2: Empty 5GTANGO demo service package](https://github.com/sonata-nfv/son-emu/wiki/Example-2)
 5. [[Build and installation]]
 
 ## Cite this work
