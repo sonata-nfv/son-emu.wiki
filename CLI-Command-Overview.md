@@ -91,7 +91,7 @@ optional arguments:
 | `vim-emu network add -src vnf1:intf1 -dst vnf2:intf2 -b` | Setup a bidirectional path from vnf1, interface 1 to vnf2, interface 2 (this sets the openflow entries in the datacenters' switches accordingly). |
 
 
-## vim-emu monitor
+## vim-emu monitor (deprecated)
 ```
 positional arguments:
   {setup_metric,stop_metric,setup_flow,stop_flow,prometheus}
