@@ -16,8 +16,7 @@ Containers that should be executed within the emulator need to fulfill a couple 
 There are a couple of examples that show how son-emu/vim-emu can be used. Most of these examples are based on services and VNFs defined in [`son-examples`](https://github.com/sonata-nfv/son-examples).
 
 * [Example 1: Manually started VNFs](https://github.com/sonata-nfv/son-emu/wiki/Example-1)
-* [Example 2: Empty demo service package](https://github.com/sonata-nfv/son-emu/wiki/Example-2)
-* [Example 3: Snort IDS service package](https://github.com/sonata-nfv/son-emu/wiki/Example-3)
+* [Example 2: Empty 5GTANGO demo service package](https://github.com/sonata-nfv/son-emu/wiki/Example-2)
 
 Even more demonstrations, tutorials and examples con be found in the [son-tutorials](https://github.com/sonata-nfv/son-tutorials) repository. 
 
