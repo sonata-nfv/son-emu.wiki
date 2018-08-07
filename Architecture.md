@@ -6,7 +6,7 @@ The following figure shows the main components of our system and how they intera
 In contrast to classical Mininet topologies, son-emu/vim-emu topologies do not describe single network hosts connected to the emulated network. Instead, they define available PoPs which are logical cloud data centers in which compute resources can be started at emulation time. In the most simplified version, the internal network of each PoP is represented by a single SDN switch to which compute resources can be connected, like shown in the figure above. This can be done as the focus is on emulating multi-PoP environments in which a MANO system has full control over the placement of VNFs on different PoPs but limited insights about PoP internals. We extended Mininet's Python-based topology API with methods to describe and add PoPs. The use of a Python-based API has the benefit of enabling developers to use scripts to define or algorithmically generate topologies.
 Besides an API to define emulation topologies, an API to start and stop compute resources within the emulated PoPs is needed. To do so, son-emu/vim-emu uses the concept of flexible cloud API endpoints. A cloud API endpoint is an interface to one or multiple PoPs that provides typical infrastructure-as-a-service (IaaS) semantics to manage compute resources. Such an endpoint could be an OpenStack Nova or HEAT like interface, a specific interface for SONATA's SP, or a simplified interface to which SONATA service packages can be uploaded (dummy gatekeeper). These endpoints can be easily implemented by writing small, Python-based modules that translate incoming requests (e.g., an OpenStack Nova start compute) to emulator specific requests (e.g., start Docker container in PoP1).
 
-## Dummy Gatekeeper
+## SONATA Dummy Gatekeeper
 The dummy gatekeeper module tries to provide the basic functionality of SONATA's service platform needed to initially deploy a service package created by the SDK. It is a more lightweight solution than using the emulator with a full-featured MANO system and it supports the usage of SDK tools, like son-access. The dummy gatekeeper uses the same API as the real gatekeeper implementation and provides the following (limited) set of features:
 * REST endpoint to upload a *.son service package (onboard)
 * Extract service package and parse relevant parts of the contained descriptors
@@ -16,6 +16,9 @@ The dummy gatekeeper module tries to provide the basic functionality of SONATA's
 * Instantiation of each VNF described in the service
 * SDN-based chain setup between instantiated VNFs (based on VLANs)
 * REST endpoints to list uploaded and instantiated services
+
+## 5GTANGO Lightweight Lifecycle Manager (LLCM)
+The 5GTANGO LLCM module is an improved version of SONATA's dummy gatekeeper and allows to directly on-board and instantiate [5GTANGO network service packages](https://github.com/sonata-nfv/tng-schema/wiki/PkgSpec_LATEST). [Example 2](https://github.com/sonata-nfv/son-emu/wiki/Example-2) shows how to use this module.
 
 ## Monitoring Integration
 It is the intention that the emulator can integrate with SONATA's SP. The SP can then deploy, manage and control network services on the emulation platform like any on other infrastructure domain.
