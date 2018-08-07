@@ -1,3 +1,6 @@
+## ATTENTION: This example deprecated!
+This example is deprecated and does not work anymore. We keep it here for inspiration.
+
 ## Preparation
 
 ```bash
