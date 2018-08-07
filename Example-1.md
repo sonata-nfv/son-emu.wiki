@@ -1,48 +1,85 @@
 This example shows how to use son-emu/vim-emu and how to manually deploy some example network service and chain their VNFs.
 
-## Preparation
-
-```bash
-# 0. download test container images used for the examples
-docker pull sonatanfv/sonata-empty-vnf
-docker pull sonatanfv/sonata-iperf3-vnf
-docker pull sonatanfv/sonata-snort-ids-vnf
-```
-
-## Example 1: Manually started VNFs
-
-This example shows a very basic use case of the emulator. It does not use any pre-defined service package but shows how a user can manually start two VNF containers and connect (chain) them.
-
-### Setup:
+## Service:
 ```
 +--------+       +--------+
-| client <-------> server |
+| vnf0   <------->  vnf1  |
 +--------+       +--------+
 ```
+Both deployed VNFs are based on an empty `ubuntu:trusty` Docker container.
 
-### Step-by-step example:
+## Example 1: Step-by-step
+
+### Step 1: Start the emulator with two PoP topology
 ```bash
 # 1. (Terminal1) start the demo topology
-sudo python src/emuvim/examples/sonata_y1_demo_topology_1.py
+~/vim-emu$ sudo python examples/tango_default_cli_topology_2_pop.py
+```
 
-# 2. (Terminal2) add start two containers in dc2
-son-emu-cli compute start -d dc1 -n client -i sonatanfv/sonata-empty-vnf
-son-emu-cli compute start -d dc2 -n server -i sonatanfv/sonata-empty-vnf
+### Step 2: Check available (emulated) PoPs
+```bash
+# 2. (Terminal 2) datacenter list
+vim-emu datacenter list
 
-# 3. (Terminal2) do the chain setup
-son-emu-cli network add -b -src client:client-eth0 -dst server:server-eth0
+# output
++---------+-----------------+----------+----------------+--------------------+
+| Label   | Internal Name   | Switch   |   # Containers |   # Metadata Items |
++=========+=================+==========+================+====================+
+| dc2     | dc2             | dc2.s1   |              0 |                  0 |
++---------+-----------------+----------+----------------+--------------------+
+| dc1     | dc1             | dc1.s1   |              0 |                  0 |
++---------+-----------------+----------+----------------+--------------------+
+```
 
+### Step 3: Instantiate two VNFs
+```bash
+# 3. (Terminal2) instantiate two VNFs, one in each PoP
+vim-emu compute start -d dc1 -n vnf0 -i ubuntu:trusty
+vim-emu compute start -d dc2 -n vnf1 -i ubuntu:trusty
+```
+
+### Step 4: Check deployment
+```bash
+# 4. (Terminal2) compute list
+vim-emu compute list
+
+# output
++--------------+-------------+---------------+------------------+-------------------------+
+| Datacenter   | Container   | Image         | Interface list   | Datacenter interfaces   |
++==============+=============+===============+==================+=========================+
+| dc2          | vnf1        | ubuntu:trusty | vnf1-eth0        | dc2.s1-eth2             |
++--------------+-------------+---------------+------------------+-------------------------+
+| dc1          | vnf0        | ubuntu:trusty | vnf0-eth0        | dc1.s1-eth2             |
++--------------+-------------+---------------+------------------+-------------------------+
+```
+
+### Step 5: Setup chaining between VNFs
+
+```bash
+# 5. (Terminal2) do the chain setup
+vim-emu network add -b -src vnf0:vnf0-eth0 -dst vnf1:vnf1-eth0
+```
+
+### Step 6: Test connectivity
+```bash
 # 4. (Terminal1) check if everything works
-containernet> client ping -c2 server
+containernet> vnf0 ping -c 3 vnf1
 
-# Output:
-PING 10.0.0.4 (10.0.0.4): 56 data bytes
-64 bytes from 10.0.0.4: icmp_seq=0 ttl=64 time=0.499 ms
-64 bytes from 10.0.0.4: icmp_seq=1 ttl=64 time=0.080 ms
+# output:
+PING 10.0.0.4 (10.0.0.4) 56(84) bytes of data.
+64 bytes from 10.0.0.4: icmp_seq=1 ttl=64 time=40.5 ms
+64 bytes from 10.0.0.4: icmp_seq=2 ttl=64 time=40.1 ms
+64 bytes from 10.0.0.4: icmp_seq=3 ttl=64 time=40.1 ms
+
 --- 10.0.0.4 ping statistics ---
-2 packets transmitted, 2 packets received, 0% packet loss
-round-trip min/avg/max/stddev = 0.080/0.289/0.499/0.210 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+```
 
-# 5. (Terminal1) shutdown the emulator
+### Step 7: Stop the emulator
+
+This also terminates the VNfs.
+
+```bash
+# 7. (Terminal1) shutdown the emulator
 containernet> exit
 ``` 
