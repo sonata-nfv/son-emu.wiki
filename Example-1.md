@@ -1,3 +1,5 @@
+This example shows how to use son-emu/vim-emu and how to manually deploy some example network service and chain their VNFs.
+
 ## Preparation
 
 ```bash
@@ -6,8 +8,6 @@ docker pull sonatanfv/sonata-empty-vnf
 docker pull sonatanfv/sonata-iperf3-vnf
 docker pull sonatanfv/sonata-snort-ids-vnf
 ```
-
-
 
 ## Example 1: Manually started VNFs
 
