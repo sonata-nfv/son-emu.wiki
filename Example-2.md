@@ -1,94 +1,130 @@
-## Preparation
+This example shows how the 5GTANGO lightweight life cycle manager (LLCM) module can be used to directly on-board and instantiate [5GTANGO network service packages](https://github.com/sonata-nfv/tng-schema/wiki/PkgSpec_LATEST) in an emulated multi-PoP environment.
+
+## Example Service
+
+```
+   +--------+       +--------+
+--->  vnf0  <------->  vnf1  ---->
+   +--------+       +--------+
+```
+
+
+## Preparation (optional)
+If you want, you can create your own 5GTANGO network service package using the 5GTANGO packaging tool. To install this tool, please follow the instructions given in its repository: [tng-sdk-package](https://github.com/sonata-nfv/tng-sdk-package).
 
 ```bash
-# 0. download test container images used for the examples
-docker pull sonatanfv/sonata-empty-vnf
-docker pull sonatanfv/sonata-iperf3-vnf
-docker pull sonatanfv/sonata-snort-ids-vnf
+# 1. package the network service project
+~/vim-emu$ tng-pkg -p misc/tango-demo-service-project/
+
+# output
+2018-08-07 15:36:48 [INFO] [packager.py] Packager created: TangoPackager(e1329c21-542e-4b75-a083-70f37ab6af6e)
+2018-08-07 15:36:48 [INFO] [packager.py] Creating 5GTANGO package using project: 'misc/tango-demo-service-project/'
+2018-08-07 15:36:48 [INFO] [packager.py] Package created: 'eu.5gtango.emulator-example-service.0.1.tgo'
+2018-08-07 15:36:48 [INFO] [packager.py] Packager done (0.2283s): TangoPackager(e1329c21-542e-4b75-a083-70f37ab6af6e)
+===============================================================================
+P A C K A G I N G   R E P O R T
+===============================================================================
+Packaged:    misc/tango-demo-service-project/
+Project:     eu.5gtango.emulator-example-service.0.1
+Artifacts:   3
+Output:      eu.5gtango.emulator-example-service.0.1.tgo
+Error:       None
+Result:      Success.
+=============================================================================== 
 ```
 
+## Step 1: Start the emulator using a demo topology with two PoPs.
 
 ```bash
-# 1. package the service-project from the son-examples repository
-son-package --project sonata-snort-service-emu -n sonata-snort-service
-```
-Note: Download and package the example service like described [here](https://github.com/sonata-nfv/son-examples#packaging).
+# 1. (Terminal1) start the demo topology with 5GTANGO LLCM
+~/vim-emu$ sudo python examples/tango_default_cli_topology_2_pop.py
 
-
-## Example 2: Empty demo service package
-
-Deploy SONATA empty service package (from `son-examples`) and check if the containers are deployed correctly and the automatic chaining setup works.
-
-Note: Download and package the example service like described [here](https://github.com/sonata-nfv/son-examples#packaging).
-
-### Setup:
-
-```
-+--------+     +-------+     +--------+
-|  vnf1  <-----> vnf2  <----->  vnf3  |
-+--------+     +-------+     +--------+
+# output (skipped)
+containernet>
 ```
 
-### Step-by-step example:
-Alternative for step 2-3: use the son-access tool: 
-see [here](https://github.com/sonata-nfv/son-emu/wiki/Dummy-Gatekeeper-API)
+## Step 2: On-board the 5GTANGO network service package to the 5GTANGO LLCM
 
 ```bash
-# 1. (Terminal1) start the demo topology
-sudo python src/emuvim/examples/sonata_y1_demo_topology_1.py
-
 # 2. (Terminal2) push empty service package to dummy gatekeeper
-curl -i -X POST -F package=@sonata-empty-service.son http://127.0.0.1:5000/packages
+~/vim-emu$ curl -i -X POST -F package=@misc/eu.5gtango.emulator-example-service.0.1.tgo http://127.0.0.1:5000/packages
 
+# output
+{
+    "error": null,
+    "service_uuid": "8c7a9740-4a05-422a-8fa2-2a5fa34b16a0",
+    "sha1": "9b64a73fe5889dd5ccefdf93742395d685ca7b25",
+    "size": 3513
+}
+```
+
+## Step 3: Instantiate the on-boarded service
+```bash
 # 3. (Terminal2) instantiate snort service
-curl -X POST http://127.0.0.1:5000/instantiations -d "{}"
+~/vim-emu$ curl -X POST http://127.0.0.1:5000/instantiations -d "{}"
 
+# output
+{
+    "service_instance_uuid": "a0266390-7bcf-40ed-9d53-70fdc0dfc76e"
+}
+```
+
+## Step 4: Check if VNFs are running
+
+```bash
 # 4. (Terminal2) check if all containers are up
-son-emu-cli compute list
+~/vim-emu$ vim-emu compute list
 
-# Output:
-+--------------+-------------+----------------------------------------------+-----------+---------------+----------+
-| Datacenter   | Container   | Image                                        | eth0 IP   | eth0 status   | Status   |
-+==============+=============+==============================================+===========+===============+==========+
-| dc2          | empty_vnf2  | sonatanfv/sonata-empty-vnf                   | 10.0.0.6  | up            | running  |
-+--------------+-------------+----------------------------------------------+-----------+---------------+----------+
-| dc2          | empty_vnf3  | sonatanfv/sonata-empty-vnf                   | 10.0.0.10 | up            | running  |
-+--------------+-------------+----------------------------------------------+-----------+---------------+----------+
-| dc2          | empty_vnf1  | sonatanfv/sonata-empty-vnf                   | 10.0.0.2  | up            | running  |
-+--------------+-------------+----------------------------------------------+-----------+---------------+----------+
+# output:
++--------------+-------------+---------------+-------------------+-------------------------------------+
+| Datacenter   | Container   | Image         | Interface list    | Datacenter interfaces               |
++==============+=============+===============+===================+=====================================+
+| dc2          | vnf0        | ubuntu:trusty | mgmt,input,output | dc2.s1-eth2,dc2.s1-eth3,dc2.s1-eth4 |
++--------------+-------------+---------------+-------------------+-------------------------------------+
+| dc1          | vnf1        | ubuntu:trusty | mgmt,input,output | dc1.s1-eth2,dc1.s1-eth3,dc1.s1-eth4 |
++--------------+-------------+---------------+-------------------+-------------------------------------+
+```
 
+## Step 5: Interact with the VNFs through the interactive emulator CLI
 
+Hint: Hit `ENTER` to have a clean screen in Terminal 1.
 
+```bash
 # 5. (Terminal1) lets check the network config of one container
-containernet>  empty_vnf2 ifconfig
+containernet>  vnf0 ifconfig
 
-# Output (shortened)
-eth0      Link encap:Ethernet  HWaddr 02:42:ac:11:00:03  
-          inet addr:172.17.0.3  Bcast:0.0.0.0  Mask:255.255.0.0
-input     Link encap:Ethernet  HWaddr 36:b6:49:55:b2:00  
-          inet addr:200.0.0.2  Bcast:200.0.0.255  Mask:255.255.255.0
-lo        Link encap:Local Loopback  
-          inet addr:127.0.0.1  Mask:255.0.0.0
-mgmt      Link encap:Ethernet  HWaddr 06:c6:4e:ce:98:db  
-          inet addr:10.0.0.6  Bcast:10.255.255.255  Mask:255.0.0.0
-output    Link encap:Ethernet  HWaddr 32:9c:0e:57:4a:d4  
-          inet addr:201.0.0.1  Bcast:201.0.0.255  Mask:255.255.255.0
+# output (shortened)
+input     Link encap:Ethernet  HWaddr 4e:0c:6a:07:9b:62
+          inet addr:10.0.0.3  Bcast:10.255.255.255  Mask:255.0.0.0
+          RX bytes:648 (648.0 B)  TX bytes:0 (0.0 B)
+mgmt      Link encap:Ethernet  HWaddr ba:89:6e:46:49:b3
+          inet addr:10.20.0.1  Bcast:10.20.0.255  Mask:255.255.255.0
+          RX bytes:648 (648.0 B)  TX bytes:0 (0.0 B)
+output    Link encap:Ethernet  HWaddr 92:47:81:80:99:1c
+          inet addr:10.30.0.1  Bcast:10.30.0.3  Mask:255.255.255.252
+          RX bytes:648 (648.0 B)  TX bytes:0 (0.0 B)
 
-# 6. (Terminal1) verify that the chained connection between vnf1 and vnf2 works
-containernet> empty_vnf1 ping -c 2 200.0.0.2
+```
 
-# Output
-PING 200.0.0.2 (200.0.0.2): 56 data bytes
-64 bytes from 200.0.0.2: icmp_seq=0 ttl=64 time=1.066 ms
+## Step 6: Check inter VNF communication and chaining setup
+```bash
+# 6. (Terminal1) verify that the chained connection between vnf0 and vnf1 works
+containernet> vnf0 ping -c 3 vnf1
 
-# 7. (Terminal1) verify that the chained connection between vnf2 and vnf3 works
-containernet> empty_vnf2 ping -c 2 201.0.0.2
+# output
+PING 10.20.0.2 (10.20.0.2) 56(84) bytes of data.
+64 bytes from 10.20.0.2: icmp_seq=1 ttl=64 time=81.0 ms
+64 bytes from 10.20.0.2: icmp_seq=2 ttl=64 time=40.1 ms
+64 bytes from 10.20.0.2: icmp_seq=3 ttl=64 time=40.1 ms
+--- 10.20.0.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+```
 
-# Output
-PING 201.0.0.2 (201.0.0.2): 56 data bytes
-64 bytes from 201.0.0.2: icmp_seq=0 ttl=64 time=0.964 ms
+## Step 7: Shutdown the emulator
 
+Note: This will also terminate the service.
+
+```bash
 # 8. (Terminal1) shutdown the emulator
 containernet> exit
-
 ```
