@@ -1,6 +1,5 @@
-## Attention
-
-**This example is deprecated** since no working vTC VNF for Docker containers is available anymore.
+## ATTENTION: This example deprecated!
+This example is deprecated and does not work anymore. We keep it here for inspiration. No working vTC VNF for Docker containers is available anymore.
 
 ## Preparation
 
