@@ -2,11 +2,17 @@ This example shows how the 5GTANGO lightweight life cycle manager (LLCM) module 
 
 ## Example Service
 
+The used example network service contains a service function chain with two VNFs:
 ```
    +--------+       +--------+
 --->  vnf0  <------->  vnf1  ---->
    +--------+       +--------+
 ```
+
+Each VNF is based on an empty Docker container using the `ubuntu:trusty` image. The entire service is available in the `misc/` folder of the son-emu/vim-emu repository:
+
+* Demo NS 5GTANGO SDK project: [`misc/tango-demo-service-project`](https://github.com/sonata-nfv/son-emu/tree/master/misc)
+* Demo NS 5GTANGO pre-packed package: [`misc/eu.5gtango.emulator-example-service.0.1.tgo`](https://github.com/sonata-nfv/son-emu/tree/master/misc)
 
 
 ## Preparation (optional)
@@ -33,7 +39,8 @@ Result:      Success.
 =============================================================================== 
 ```
 
-## Step 1: Start the emulator using a demo topology with two PoPs.
+## Example 2: Step-by-step
+### Step 1: Start the emulator using a demo topology with two PoPs
 
 ```bash
 # 1. (Terminal1) start the demo topology with 5GTANGO LLCM
@@ -43,7 +50,7 @@ Result:      Success.
 containernet>
 ```
 
-## Step 2: On-board the 5GTANGO network service package to the 5GTANGO LLCM
+### Step 2: On-board the 5GTANGO network service package to the 5GTANGO LLCM
 
 ```bash
 # 2. (Terminal2) push empty service package to dummy gatekeeper
@@ -58,7 +65,7 @@ containernet>
 }
 ```
 
-## Step 3: Instantiate the on-boarded service
+### Step 3: Instantiate the on-boarded service
 ```bash
 # 3. (Terminal2) instantiate snort service
 ~/vim-emu$ curl -X POST http://127.0.0.1:5000/instantiations -d "{}"
@@ -69,7 +76,7 @@ containernet>
 }
 ```
 
-## Step 4: Check if VNFs are running
+### Step 4: Check if VNFs are running
 
 ```bash
 # 4. (Terminal2) check if all containers are up
@@ -85,7 +92,7 @@ containernet>
 +--------------+-------------+---------------+-------------------+-------------------------------------+
 ```
 
-## Step 5: Interact with the VNFs through the interactive emulator CLI
+### Step 5: Interact with the VNFs through the interactive emulator CLI
 
 Hint: Hit `ENTER` to have a clean screen in Terminal 1.
 
@@ -106,7 +113,7 @@ output    Link encap:Ethernet  HWaddr 92:47:81:80:99:1c
 
 ```
 
-## Step 6: Check inter VNF communication and chaining setup
+### Step 6: Check inter VNF communication and chaining setup
 ```bash
 # 6. (Terminal1) verify that the chained connection between vnf0 and vnf1 works
 containernet> vnf0 ping -c 3 vnf1
@@ -120,7 +127,7 @@ PING 10.20.0.2 (10.20.0.2) 56(84) bytes of data.
 3 packets transmitted, 3 received, 0% packet loss, time 2002ms
 ```
 
-## Step 7: Shutdown the emulator
+### Step 7: Shutdown the emulator
 
 Note: This will also terminate the service.
 
