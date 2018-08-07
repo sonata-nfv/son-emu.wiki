@@ -13,7 +13,7 @@ The emulator can be controlled by its own command line client (CLI) called `vim-
 Containers that should be executed within the emulator need to fulfill a couple of requirements that are described [here](https://github.com/sonata-nfv/son-emu/wiki/Container-Requirements).
 
 ## Examples
-There are a couple of examples that show how son-emu/vim-emu can be used. Most of these examples are based on services and VNFs defined in [`son-examples`](https://github.com/sonata-nfv/son-examples).
+There are a couple of examples that show how son-emu/vim-emu can be used.
 
 * [Example 1: Manually started VNFs](https://github.com/sonata-nfv/son-emu/wiki/Example-1)
 * [Example 2: Empty 5GTANGO demo service package](https://github.com/sonata-nfv/son-emu/wiki/Example-2)
