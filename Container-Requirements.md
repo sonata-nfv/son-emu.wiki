@@ -6,8 +6,8 @@ Containers that should be executed within the emulator need to fulfill the follo
 The container should **not** have an entrypoint that _blocks_ e.g. that directly starts a server process. This would break Containernet's runtime configuration mechanisms. The process that should be started after the emulator has configured everything can be defined by a new entry point, as follows (used if service is deployed through dummy gatekeeper):
 
 ```
-ENV SON_EMU_CMD ./my_start_command
-ENV SON_EMU_CMD_STOP ./my_stop_command
+ENV VIM_EMU_CMD ./my_start_command
+ENV VIM_EMU_CMD_STOP ./my_stop_command
 ```
 
 ## Example
@@ -23,8 +23,8 @@ RUN	apt-get update && apt-get install -y \
 	iproute
 
 # set entry point for emulator gatekeeper
-ENV SON_EMU_CMD "echo 'Hello World!'"
-ENV SON_EMU_CMD_STOP "echo 'Stopping the container now.'"
+ENV VIM_EMU_CMD "echo 'Hello World!'"
+ENV VIM_EMU_CMD_STOP "echo 'Stopping the container now.'"
 
 CMD /bin/bash
 ```
