@@ -86,9 +86,9 @@ containernet>
 +--------------+-------------+---------------+-------------------+-------------------------------------+
 | Datacenter   | Container   | Image         | Interface list    | Datacenter interfaces               |
 +==============+=============+===============+===================+=====================================+
-| dc2          | vnf0        | ubuntu:trusty | mgmt,input,output | dc2.s1-eth2,dc2.s1-eth3,dc2.s1-eth4 |
+| dc2          | vnf0.vdu01        | ubuntu:trusty | mgmt,input,output | dc2.s1-eth2,dc2.s1-eth3,dc2.s1-eth4 |
 +--------------+-------------+---------------+-------------------+-------------------------------------+
-| dc1          | vnf1        | ubuntu:trusty | mgmt,input,output | dc1.s1-eth2,dc1.s1-eth3,dc1.s1-eth4 |
+| dc1          |  vnf1.vdu01        | ubuntu:trusty | mgmt,input,output | dc1.s1-eth2,dc1.s1-eth3,dc1.s1-eth4 |
 +--------------+-------------+---------------+-------------------+-------------------------------------+
 ```
 
@@ -98,7 +98,7 @@ Hint: Hit `ENTER` to have a clean screen in Terminal 1.
 
 ```bash
 # 5. (Terminal1) lets check the network config of one container
-containernet>  vnf0 ifconfig
+containernet>   vnf0.vdu01 ifconfig
 
 # output (shortened)
 input     Link encap:Ethernet  HWaddr 4e:0c:6a:07:9b:62
@@ -116,7 +116,7 @@ output    Link encap:Ethernet  HWaddr 92:47:81:80:99:1c
 ### Step 6: Check inter VNF communication and chaining setup
 ```bash
 # 6. (Terminal1) verify that the chained connection between vnf0 and vnf1 works
-containernet> vnf0 ping -c 3 vnf1
+containernet>  vnf0.vdu01 ping -c 3  vnf1.vdu01
 
 # output
 PING 10.20.0.2 (10.20.0.2) 56(84) bytes of data.
