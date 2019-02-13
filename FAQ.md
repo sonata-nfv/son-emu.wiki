@@ -20,3 +20,16 @@ ulimit -Hn 500000
 ulimit -a
 # run your experiment using root
 ```
+---
+# FAQ for OSM integration
+### ERROR Waiting for management IP address reported by the VIM.
+
+During instantiation:
+```
+ERROR Waiting for management IP address reported by the VIM. Updating VNFRs: ns_update_vnfr: Not fou
+nd member_vnf_index=2 vdur=vdu01 interface=v2-out at RO info
+```
+
+**Solution:**
+This error points to **unused connection points defined in VNFDs but not used in the NSD!**
+see: https://github.com/sonata-nfv/son-emu/issues/297
