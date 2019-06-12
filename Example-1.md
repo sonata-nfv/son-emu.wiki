@@ -47,9 +47,9 @@ vim-emu compute list
 +--------------+-------------+---------------+------------------+-------------------------+
 | Datacenter   | Container   | Image         | Interface list   | Datacenter interfaces   |
 +==============+=============+===============+==================+=========================+
-| dc2          | vnf1        | ubuntu:trusty | vnf1-eth0        | dc2.s1-eth2             |
+| dc2          | vnf1        | ubuntu:trusty | emu0             | dc2.s1-eth2             |
 +--------------+-------------+---------------+------------------+-------------------------+
-| dc1          | vnf0        | ubuntu:trusty | vnf0-eth0        | dc1.s1-eth2             |
+| dc1          | vnf0        | ubuntu:trusty | emu0             | dc1.s1-eth2             |
 +--------------+-------------+---------------+------------------+-------------------------+
 ```
 
@@ -57,7 +57,7 @@ vim-emu compute list
 
 ```bash
 # 5. (Terminal2) do the chain setup
-vim-emu network add -b -src vnf0:vnf0-eth0 -dst vnf1:vnf1-eth0
+vim-emu network add -b -src vnf0:emu0 -dst vnf1:emu0
 ```
 
 ### Step 6: Test connectivity
