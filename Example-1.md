@@ -55,6 +55,8 @@ vim-emu compute list
 
 ### Step 5: Setup chaining between VNFs
 
+Attention: This step is NOT needed as long as `enable_learning=True` in [tango_default_cli_topology_2_pop.py](https://github.com/sonata-nfv/son-emu/blob/master/examples/tango_default_cli_topology_2_pop.py)
+
 ```bash
 # 5. (Terminal2) do the chain setup
 vim-emu network add -b -src vnf0:emu0 -dst vnf1:emu0
@@ -77,7 +79,7 @@ PING 10.0.0.4 (10.0.0.4) 56(84) bytes of data.
 
 ### Step 7: Stop the emulator
 
-This also terminates the VNfs.
+This also terminates the VNFs.
 
 ```bash
 # 7. (Terminal1) shutdown the emulator
