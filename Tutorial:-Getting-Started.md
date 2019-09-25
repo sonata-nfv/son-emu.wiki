@@ -1,3 +1,12 @@
+1. create NSDs and VNFDs and package
+2. define topology
+3. run topology
+4. on-board package and instatiante
+5. possibly check deployment
+6. possibly setup chaining
+7. test
+8. exit
+
 This example shows how to use son-emu/vim-emu and how to manually deploy some example network service and chain their VNFs.
 
 ## Service:
