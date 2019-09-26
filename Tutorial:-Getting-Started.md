@@ -66,6 +66,11 @@ def main():
 if __name__ == '__main__':
     main()
 ```
+**add an API:**
+- instantiate an object (with IP and port) 
+- connect Network object (api.connectDCNetwork(net)) (not for TangoLLCMEndpoint)
+- connect the datacenters (api.connectDatacenter(dc1))
+- start the api (api.start())
 
 ## Example 1: Step-by-step
 
