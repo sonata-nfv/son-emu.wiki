@@ -26,7 +26,7 @@ This example shows how to use son-emu/vim-emu and how to manually deploy some ex
 ```
 Both deployed VNFs are based on an empty `ubuntu:trusty` Docker container.
 
-## Topology definition
+### Topology definition
 ```python
 import logging
 from mininet.log import setLogLevel
@@ -79,15 +79,15 @@ if __name__ == '__main__':
 - connect the datacenters (api.connectDatacenter(dc1))
 - start the api (api.start())
 
-## Example 1: Step-by-step
+### Workflow: Step-by-step
 
-### Step 1: Start the emulator with two PoP topology
+#### Step 1: Start the emulator with two PoP topology
 ```bash
 # 1. (Terminal1) start the demo topology
 ~/vim-emu$ sudo python examples/tango_default_cli_topology_2_pop.py
 ```
 
-### Step 2: Check available (emulated) PoPs
+#### Step 2: Check available (emulated) PoPs
 ```bash
 # 2. (Terminal 2) datacenter list
 vim-emu datacenter list
@@ -102,14 +102,14 @@ vim-emu datacenter list
 +---------+-----------------+----------+----------------+--------------------+
 ```
 
-### Step 3: Instantiate two VNFs
+#### Step 3: Instantiate two VNFs
 ```bash
 # 3. (Terminal2) instantiate two VNFs, one in each PoP
 vim-emu compute start -d dc1 -n vnf0 -i ubuntu:trusty
 vim-emu compute start -d dc2 -n vnf1 -i ubuntu:trusty
 ```
 
-### Step 4: Check deployment
+#### Step 4: Check deployment
 ```bash
 # 4. (Terminal2) compute list
 vim-emu compute list
@@ -124,7 +124,7 @@ vim-emu compute list
 +--------------+-------------+---------------+------------------+-------------------------+
 ```
 
-### Step 5: Setup chaining between VNFs
+#### Step 5: Setup chaining between VNFs
 
 Attention: This step is NOT needed as long as `enable_learning=True` in [tango_default_cli_topology_2_pop.py](https://github.com/sonata-nfv/son-emu/blob/master/examples/tango_default_cli_topology_2_pop.py)
 
@@ -133,7 +133,7 @@ Attention: This step is NOT needed as long as `enable_learning=True` in [tango_d
 vim-emu network add -b -src vnf0:emu0 -dst vnf1:emu0
 ```
 
-### Step 6: Test connectivity
+#### Step 6: Test connectivity
 ```bash
 # 4. (Terminal1) check if everything works
 containernet> vnf0 ping -c 3 vnf1
@@ -148,7 +148,7 @@ PING 10.0.0.4 (10.0.0.4) 56(84) bytes of data.
 3 packets transmitted, 3 received, 0% packet loss, time 2002ms
 ```
 
-### Step 7: Stop the emulator
+#### Step 7: Stop the emulator
 
 This also terminates the VNFs.
 
