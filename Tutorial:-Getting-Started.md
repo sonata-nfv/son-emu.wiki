@@ -1,4 +1,4 @@
-**This site is in process of creating**
+**This site is not finished yet**
 
 1. create NSDs and VNFDs and package
 2. define topology
