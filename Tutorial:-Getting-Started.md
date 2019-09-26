@@ -82,6 +82,12 @@ def main():
 if __name__ == '__main__':
     main()
 ```
+As you see creating custom topologies is very to Containernet and Mininet. In this example the topology definition is done in the function `create_topology()`.   
+First an DCNetwork object is created. DCNetwork inherits Containernet.
+```python
+net = DCNetwork(monitor=False, enable_learning=True)
+```
+
 **add an API:**
 - instantiate an object (with IP and port) 
 - connect Network object (api.connectDCNetwork(net)) (not for TangoLLCMEndpoint)
