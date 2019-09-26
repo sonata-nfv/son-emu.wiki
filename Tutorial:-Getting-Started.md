@@ -17,7 +17,8 @@ In examples shown in this article no MANO system will be used, its functions wil
 
 This example shows how to use son-emu/vim-emu and how to manually deploy some example network service and chain their VNFs.
 
-## Service:
+## Example 1
+### Service:
 ```
 +--------+       +--------+
 | vnf0   <------->  vnf1  |
