@@ -19,10 +19,6 @@ This example shows how to use son-emu/vim-emu and how to manually deploy some ex
 
 ## Topology definition
 A user can define arbitrary topologies to be emulated by son-emu/vim-emu. The description of these topologies is done with Mininet-like Python scripts as described [here](https://github.com/sonata-nfv/son-emu/wiki/son-emu-topology-file). A couple of example topologies can be found [here]TODO.
-### Create the containernet instance
-The following line of code in the topology file creates a containernet instance:
-
-`net = DCNetwork(controller=RemoteController, monitor=True, enable_learning=False)`
 
 _**TODO**_
 
@@ -83,9 +79,18 @@ if __name__ == '__main__':
     main()
 ```
 As you see creating custom topologies is very to Containernet and Mininet. In this example the topology definition is done in the function `create_topology()`.   
-First an DCNetwork object is created. DCNetwork inherits Containernet.
+First an DCNetwork object is created. Class DCNetwork inherits Containernet.
 ```python
 net = DCNetwork(monitor=False, enable_learning=True)
+```
+Then create Datacenter with function `DCNetwork.addDatacenter`:
+```python
+dc1 = net.addDatacenter("dc1")
+dc2 = net.addDatacenter("dc2")
+```
+Link them with 20ms delay:
+```python
+net.addLink(dc1, dc2, delay="20ms")
 ```
 
 **add an API:**
@@ -93,6 +98,22 @@ net = DCNetwork(monitor=False, enable_learning=True)
 - connect Network object (api.connectDCNetwork(net)) (not for TangoLLCMEndpoint)
 - connect the datacenters (api.connectDatacenter(dc1))
 - start the api (api.start())
+
+```python
+    rapi1 = RestApiEndpoint("0.0.0.0", 5001)
+    rapi1.connectDCNetwork(net)
+    rapi1.connectDatacenter(dc1)
+    rapi1.connectDatacenter(dc2)
+    rapi1.start()
+    # add the 5GTANGO lightweight life cycle manager (LLCM) to the topology
+    llcm1 = TangoLLCMEndpoint("0.0.0.0", 5000, deploy_sap=False)
+    llcm1.connectDatacenter(dc1)
+    llcm1.connectDatacenter(dc2)
+    # run the dummy gatekeeper (in another thread, don't block)
+    llcm1.start()
+```
+
+Then start the emulation and enter interactive CLI.
 
 ### Workflow: Step-by-step
 
