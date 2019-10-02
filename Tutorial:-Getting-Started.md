@@ -88,24 +88,21 @@ Then create Datacenter with function `DCNetwork.addDatacenter`:
 dc1 = net.addDatacenter("dc1")
 dc2 = net.addDatacenter("dc2")
 ```
-Link them with 20ms delay:
+Link them (with 20ms delay):
 ```python
 net.addLink(dc1, dc2, delay="20ms")
 ```
-
-**add an API:**
-- instantiate an object (with IP and port) 
-- connect Network object (api.connectDCNetwork(net)) (not for TangoLLCMEndpoint)
-- connect the datacenters (api.connectDatacenter(dc1))
-- start the api (api.start())
-
+After that APIs will be instantiated, which later will allow to instantiate VNFs on the PoPs. The are to kinds of APIs in this example - RestApiEndpoint and TangoLLCMEndpoint.  
+RestApiEndpoint:
 ```python
     rapi1 = RestApiEndpoint("0.0.0.0", 5001)
     rapi1.connectDCNetwork(net)
     rapi1.connectDatacenter(dc1)
     rapi1.connectDatacenter(dc2)
     rapi1.start()
-    # add the 5GTANGO lightweight life cycle manager (LLCM) to the topology
+```
+TangoLLCMEndpoint:
+```python
     llcm1 = TangoLLCMEndpoint("0.0.0.0", 5000, deploy_sap=False)
     llcm1.connectDatacenter(dc1)
     llcm1.connectDatacenter(dc2)
@@ -114,6 +111,12 @@ net.addLink(dc1, dc2, delay="20ms")
 ```
 
 Then start the emulation and enter interactive CLI.
+```python
+net.start()
+net.CLI()
+# when the user types exit in the CLI, we stop the emulator
+net.stop()
+```
 
 ### Workflow: Step-by-step
 
