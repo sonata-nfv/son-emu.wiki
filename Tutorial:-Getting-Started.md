@@ -194,4 +194,120 @@ This also terminates the VNFs.
 ```bash
 # 7. (Terminal1) shutdown the emulator
 containernet> exit
-``` 
+```
+Of course it could be necessary to do other tests than ping and so other tools could be needed, which are not installed in the `ubuntu:trusty` Docker image.
+
+## Custom image
+Let's create our own Docker image which will contain what is needed. If you are not familiar with Docker, maybe first you want to checkout the according [Get Started Article](https://docs.docker.com/get-started/). Short summary of what to do: first we create a "Dockerfile", which is some kind of descriptor of the image to create. Then from this Dockerfile we create the image and modify our script to use it.
+Docker containers used in Containernet must fullfill [certain requirements](https://github.com/containernet/containernet/wiki/Container-Requirements-and-Compatibility). It has to have following packages installed:
+- net-tools
+- iputils-ping
+- iproute2  
+
+Our Dockerfile:
+```
+# parent image
+FROM ubuntu:trusty
+
+# install needed packages
+RUN apt-get update && apt-get install -y \
+    net-tools \
+    iputils-ping \
+    iproute2 \
+    telnet telnetd \
+    iperf
+
+# run bash interpreter
+CMD /bin/bash
+```
+Save this in a file named "Dockerfile.iperf" (in a folder named example-containers/) and create image:
+```sh
+sudo docker build --tag=iperf_test -f example-containers/Dockerfile.iperf example-containers/
+```
+In the script modify the addDocker function call by changing the dimage argument.
+```python
+d1 = net.addDocker('d1', ip='10.0.0.251', dimage="iperf_test:latest")
+d2 = net.addDocker('d2', ip='10.0.0.252', dimage="iperf_test:latest")
+```
+And run the script again:
+```sh
+$ sudo python containernet_example.py 
+[...]
+*** Iperf: testing TCP bandwidth between d1 and d2 
+*** Results: ['60.8 Gbits/sec', '60.9 Gbits/sec']
+*** Running CLI
+*** Starting CLI:
+containernet> 
+```
+It works. Let's modify one of the links, by changing its bandwidth:
+```python
+net.addLink(s1, s2, cls=TCLink, delay='100ms', bw=0.5)
+```
+Which will lead to the following results:
+```sh
+$ sudo python containernet_example.py
+[...]
+*** Iperf: testing TCP bandwidth between d1 and d2 
+*** Results: ['57.6 Gbits/sec', '57.7 Gbits/sec']
+*** Running CLI
+*** Starting CLI:
+containernet> 
+```
+### Note: Error: iperf: Telnet not found
+Symptom: When running `net.iperf((d1,d2))` an error is encountered of the form: `Telnet not found`. 
+The first is that the containers must have `iperf`, `telnet` and `telnetd` installed.
+The second is that using other ubuntu docker images may also have other requirements.
+It is possible that the `inetd` service must be started manually on each container.
+
+An example of this for `ubuntu:xenial` is below:
+
+Dockerfile:
+```
+FROM ubuntu:xenial
+
+RUN apt update && apt install -y \
+        net-tools \
+        iputils-ping \
+        iproute2 \
+        telnet telnetd \
+        iperf
+```
+
+Example test code:
+```python
+from mininet.net import Containernet
+from mininet.node import Controller
+from mininet.cli import CLI
+from mininet.link import TCLink
+from mininet.log import info, setLogLevel
+setLogLevel('info')
+
+net = Containernet(controller=Controller)
+info('*** Adding controller\n')
+net.addController('c0')
+info('*** Adding docker containers\n')
+d1 = net.addDocker('d1', ip='10.0.0.251', dimage="cjen1/iperf")
+d2 = net.addDocker('d2', ip='10.0.0.252', dimage="cjen1/iperf")
+
+d1.cmd("service openbsd-inetd start")
+d2.cmd("service openbsd-inetd start")
+
+info('*** Adding switches\n')
+s1 = net.addSwitch('s1')
+s2 = net.addSwitch('s2')
+info('*** Creating links\n')
+net.addLink(d1, s1)
+net.addLink(s1, s2, cls=TCLink, delay='100ms', bw=1)
+net.addLink(s2, d2)
+info('*** Starting network\n')
+net.start()
+info('*** Testing connectivity\n')
+net.ping([d1, d2])
+
+net.iperf((d1,d2), port=23)
+
+info('*** Stopping network')
+net.stop()
+```
+
+The other thing to note is that by default the test uses port 5001, which is not open by default, however port 23 does work.
