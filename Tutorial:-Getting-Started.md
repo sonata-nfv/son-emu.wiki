@@ -13,8 +13,8 @@ _**This site is not finished yet**_
     + [Step 5: Setup chaining between VNFs](#step-5--setup-chaining-between-vnfs)
     + [Step 6: Test connectivity](#step-6--test-connectivity)
     + [Step 7: Stop the emulator](#step-7--stop-the-emulator)
-- [Custom image](#custom-image)
-  * [Note: Error: iperf: Telnet not found](#note--error--iperf--telnet-not-found)
+  * [Custom image](#custom-image)
+    + [Note: Error: iperf: Telnet not found](#note--error--iperf--telnet-not-found)
 
 ## Workflow
 The following figure shows the general architecture of son-emu/vim-emu platform and depicts the high-level workflow of a developer using it.  
@@ -213,7 +213,7 @@ containernet> exit
 ```
 Of course it could be necessary to do other tests than ping and so other tools could be needed, which are not installed in the `ubuntu:trusty` Docker image.
 
-## Custom image
+### Custom image
 Let's create our own Docker image which will contain what is needed. If you are not familiar with Docker, maybe first you want to checkout the according [Get Started Article](https://docs.docker.com/get-started/). Short summary of what to do: first we create a "Dockerfile", which is some kind of descriptor of the image to create. Then from this Dockerfile we create the image and modify our script to use it.
 Docker containers used in Containernet must fullfill [certain requirements](https://github.com/containernet/containernet/wiki/Container-Requirements-and-Compatibility). It has to have following packages installed:
 - net-tools
