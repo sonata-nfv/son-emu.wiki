@@ -5,13 +5,11 @@ _**This site is not finished yet**_
 - [Example 1](#example-1)
   * [Service:](#service-)
   * [Topology definition](#topology-definition-1)
-  * [Workflow: Step-by-step](#workflow--step-by-step)
+  * [Workflow - Step-by-step](#workflow---step-by-step)
   * [Custom image](#custom-image)
-    + [Step 3: Instantiate two VNFs](#step-3--instantiate-two-vnfs)
-    + [Step 6: Test connectivity](#step-6--test-connectivity)
 - [Example 2](#example-2)
   * [Preparation (optional)](#preparation--optional-)
-  * [Workflow: Step-by-step](#workflow--step-by-step-1)
+  * [Workflow - Step-by-step](#workflow---step-by-step)
 
 ---
 
@@ -133,7 +131,7 @@ net.CLI()
 net.stop()
 ```
 
-### Workflow: Step-by-step
+### Workflow - Step-by-step
 
 **Step 1: Start the emulator with two PoP topology**  
 ```bash
@@ -243,14 +241,14 @@ Save this in a file named "Dockerfile.iperf" (in a folder named example-containe
 sudo docker build --tag=iperf_test -f example-containers/Dockerfile.iperf example-containers/
 ```
 Now we can repeat the workflow shown above with changes in step 3 and 6:
-#### Step 3: Instantiate two VNFs
+**Step 3: Instantiate two VNFs**  
 ```bash
 # 3. (Terminal2) instantiate two VNFs, one in each PoP
 vim-emu compute start -d dc1 -n vnf0 -i iperf_test:latest
 vim-emu compute start -d dc2 -n vnf1 -i iperf_test:latest
 ```
 
-#### Step 6: Test connectivity
+**Step 6: Test connectivity**  
 ```bash
 # 4. (Terminal1)
 containernet> vnf0 iperf -s -D
@@ -309,7 +307,7 @@ Result:      Success.
 =============================================================================== 
 ```
 
-### Workflow: Step-by-step
+### Workflow - Step-by-step
 **Step 1: Start the emulator using a demo topology with two PoPs**  
 
 ```bash
