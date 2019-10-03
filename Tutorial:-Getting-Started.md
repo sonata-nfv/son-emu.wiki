@@ -212,6 +212,9 @@ This also terminates the VNFs.
 # 7. (Terminal1) shutdown the emulator
 containernet> exit
 ```
+If you don't terminate the emulator properly or an error occurs during execution, there would be remains, that could bug the execution of scripts in future. To clean them up enter ```sudo mn -c```.   
+
+
 Of course it could be necessary to do other tests than ping and so other tools could be needed, which are not installed in the `ubuntu:trusty` Docker image.
 
 ### Custom image
@@ -272,4 +275,4 @@ containernet> iperf
 *** Iperf: testing TCP bandwidth between vnf0 and vnf1 
 *** Results: ['1.10 Gbits/sec', '1.10 Gbits/sec']
 ```
-Or use multiple [terminals](https://github.com/containernet/containernet/wiki/Tutorial:-Getting-Started#blocked-command-line-and-multiple-terminals).
+Or use [multiple terminals](https://github.com/containernet/containernet/wiki/Tutorial:-Getting-Started#blocked-command-line-and-multiple-terminals).
