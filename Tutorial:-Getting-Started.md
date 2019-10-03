@@ -269,22 +269,4 @@ $ sudo python containernet_example.py
 *** Starting CLI:
 containernet> 
 ```
-### Note: Error: iperf: Telnet not found
-Symptom: When running `net.iperf((d1,d2))` an error is encountered of the form: `Telnet not found`. 
-The first is that the containers must have `iperf`, `telnet` and `telnetd` installed.
-The second is that using other ubuntu docker images may also have other requirements.
-It is possible that the `inetd` service must be started manually on each container.
-
-An example of this for `ubuntu:xenial` is below:
-
-Dockerfile:
-```
-FROM ubuntu:xenial
-
-RUN apt update && apt install -y \
-        net-tools \
-        iputils-ping \
-        iproute2 \
-        telnet telnetd \
-        iperf
-```
+_**Note**_: In case of the error `iperf: Telnet not found` look [here](https://github.com/containernet/containernet/wiki/Tutorial:-Getting-Started#note---error---iperf---telnet-not-found).
