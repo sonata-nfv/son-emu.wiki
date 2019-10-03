@@ -3,7 +3,7 @@ _**This site is not finished yet**_
 - [Workflow](#workflow)
 - [Topology definition](#topology-definition)
 - [Example 1](#example-1)
-  * [Service:](#service-)
+  * [Service](#service)
   * [Topology definition](#topology-definition-1)
   * [Workflow - Step-by-step](#workflow---step-by-step)
   * [Custom image](#custom-image)
@@ -36,7 +36,7 @@ A user can define arbitrary topologies to be emulated by son-emu/vim-emu. The de
 _**TODO**_
 
 ## Example 1
-### Service:
+### Service
 ```
 +--------+       +--------+
 | vnf0   <------->  vnf1  |
