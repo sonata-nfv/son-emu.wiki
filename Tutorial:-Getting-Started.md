@@ -14,7 +14,8 @@ _**This site is not finished yet**_
     + [Step 6: Test connectivity](#step-6--test-connectivity)
     + [Step 7: Stop the emulator](#step-7--stop-the-emulator)
   * [Custom image](#custom-image)
-    + [Note: Error: iperf: Telnet not found](#note--error--iperf--telnet-not-found)
+
+---
 
 ## Workflow
 The following figure shows the general architecture of son-emu/vim-emu platform and depicts the high-level workflow of a developer using it.  
@@ -240,33 +241,35 @@ Save this in a file named "Dockerfile.iperf" (in a folder named example-containe
 ```sh
 sudo docker build --tag=iperf_test -f example-containers/Dockerfile.iperf example-containers/
 ```
-In the script modify the addDocker function call by changing the dimage argument.
-```python
-d1 = net.addDocker('d1', ip='10.0.0.251', dimage="iperf_test:latest")
-d2 = net.addDocker('d2', ip='10.0.0.252', dimage="iperf_test:latest")
+Now we can repeat the workflow shown above with changes in step 3 and 6:
+#### Step 3: Instantiate two VNFs
+```bash
+# 3. (Terminal2) instantiate two VNFs, one in each PoP
+vim-emu compute start -d dc1 -n vnf0 -i iperf_test:latest
+vim-emu compute start -d dc2 -n vnf1 -i iperf_test:latest
 ```
-And run the script again:
-```sh
-$ sudo python containernet_example.py 
-[...]
-*** Iperf: testing TCP bandwidth between d1 and d2 
-*** Results: ['60.8 Gbits/sec', '60.9 Gbits/sec']
-*** Running CLI
-*** Starting CLI:
+
+#### Step 6: Test connectivity
+```bash
+# 4. (Terminal1)
+containernet> vnf0 iperf -s -D
+Running Iperf Server as a daemon
+The Iperf daemon process ID : 42
+containernet> vnf1 iperf -c vnf0
+------------------------------------------------------------
+Client connecting to 10.0.0.2, TCP port 5001
+TCP window size: 85.3 KByte (default)
+------------------------------------------------------------
+[  3] local 10.0.0.4 port 51456 connected with 10.0.0.2 port 5001
+[ ID] Interval       Transfer     Bandwidth
+[  3]  0.0-10.0 sec  1.54 GBytes  1.32 Gbits/sec
 containernet> 
+
 ```
-It works. Let's modify one of the links, by changing its bandwidth:
-```python
-net.addLink(s1, s2, cls=TCLink, delay='100ms', bw=0.5)
-```
-Which will lead to the following results:
+Note that the iperf server was started with argument `-D` in daemon mode, because otherwise it would block Containernet's command line. There are multiple other options to work around, like using Containernet's own iperf command:
 ```sh
-$ sudo python containernet_example.py
-[...]
-*** Iperf: testing TCP bandwidth between d1 and d2 
-*** Results: ['57.6 Gbits/sec', '57.7 Gbits/sec']
-*** Running CLI
-*** Starting CLI:
-containernet> 
+containernet> iperf
+*** Iperf: testing TCP bandwidth between vnf0 and vnf1 
+*** Results: ['1.10 Gbits/sec', '1.10 Gbits/sec']
 ```
-_**Note**_: In case of the error `iperf: Telnet not found` look [here](https://github.com/containernet/containernet/wiki/Tutorial:-Getting-Started#note---error---iperf---telnet-not-found).
+Or use multiple [terminals](https://github.com/containernet/containernet/wiki/Tutorial:-Getting-Started#blocked-command-line-and-multiple-terminals).
