@@ -14,6 +14,8 @@ _**This site is not finished yet**_
     + [Step 6: Test connectivity](#step-6--test-connectivity)
     + [Step 7: Stop the emulator](#step-7--stop-the-emulator)
   * [Custom image](#custom-image)
+    + [Step 3: Instantiate two VNFs](#step-3--instantiate-two-vnfs-1)
+    + [Step 6: Test connectivity](#step-6--test-connectivity-1)
 
 ---
 
