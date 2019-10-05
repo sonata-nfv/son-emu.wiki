@@ -35,7 +35,7 @@ A user can define arbitrary topologies to be emulated by son-emu/vim-emu. The de
 
 _**TODO**_
 
-## Example 1
+## Deploy empty docker containers
 ### Service
 ```
 +--------+       +--------+
@@ -273,9 +273,9 @@ containernet> iperf
 ```
 Or use [multiple terminals](https://github.com/containernet/containernet/wiki/Tutorial:-Getting-Started#blocked-command-line-and-multiple-terminals).
 
-## Example 2
+## Deploy a 5GTANGO service package
 
-In example 1 raw docker images were used. This example shows how the 5GTANGO lightweight life cycle manager (LLCM) module can be used to directly on-board and instantiate [5GTANGO network service packages](https://github.com/sonata-nfv/tng-schema/wiki/PkgSpec_LATEST) in an emulated multi-PoP environment. We use the same topology as in example 1.
+In the first example raw docker images were used. Now we use an 5GTANGO service package instead. It can be on-boarded and instantiated with the 5GTANGO lightweight life cycle manager (LLCM) module. We use the same topology as in the first example.
 
 Each VNF is based on an empty Docker container using the `ubuntu:trusty` image. The entire service is available in the `misc/` folder of the son-emu/vim-emu repository:
 
@@ -366,7 +366,7 @@ Hint: Hit `ENTER` to have a clean screen in Terminal 1.
 
 ```bash
 # 5. (Terminal1) lets check the network config of one container
-containernet>   vnf0.vdu01 ifconfig
+containernet>   vnf0.vdu01.0 ifconfig
 
 # output (shortened)
 input     Link encap:Ethernet  HWaddr 4e:0c:6a:07:9b:62
@@ -384,7 +384,7 @@ output    Link encap:Ethernet  HWaddr 92:47:81:80:99:1c
 **Step 6: Check inter VNF communication and chaining setup**  
 ```bash
 # 6. (Terminal1) verify that the chained connection between vnf0 and vnf1 works
-containernet>  vnf0.vdu01 ping -c 3  vnf1.vdu01
+containernet>  vnf0.vdu01.0 ping -c 3  vnf1.vdu01.0
 
 # output
 PING 10.20.0.2 (10.20.0.2) 56(84) bytes of data.
