@@ -105,22 +105,13 @@ Link them (with 20ms delay):
 ```python
 net.addLink(dc1, dc2, delay="20ms")
 ```
-After that APIs will be instantiated, which later will allow to instantiate VNFs on the PoPs. The are to kinds of APIs in this example - RestApiEndpoint and TangoLLCMEndpoint.  
-RestApiEndpoint:
+After that APIs will be instantiated, which later will allow to instantiate VNFs on the PoPs. In this example only the RestApiEndpoint is needed.
 ```python
     rapi1 = RestApiEndpoint("0.0.0.0", 5001)
     rapi1.connectDCNetwork(net)
     rapi1.connectDatacenter(dc1)
     rapi1.connectDatacenter(dc2)
     rapi1.start()
-```
-TangoLLCMEndpoint:
-```python
-    llcm1 = TangoLLCMEndpoint("0.0.0.0", 5000, deploy_sap=False)
-    llcm1.connectDatacenter(dc1)
-    llcm1.connectDatacenter(dc2)
-    # run the dummy gatekeeper (in another thread, don't block)
-    llcm1.start()
 ```
 
 Then start the emulation and enter interactive CLI.
@@ -275,7 +266,15 @@ Or use [multiple terminals](https://github.com/containernet/containernet/wiki/Tu
 
 ## Deploy a 5GTANGO service package
 
-In the first example raw docker images were used. Now we use an 5GTANGO service package instead. It can be on-boarded and instantiated with the 5GTANGO lightweight life cycle manager (LLCM) module. We use the same topology as in the first example.
+In the first example raw docker images were used. Now we use an 5GTANGO service package instead. It can be on-boarded and instantiated with the 5GTANGO lightweight life cycle manager (LLCM) module. We modify the above topology as in, by adding the instantiation of the LLCM module:
+
+```python
+    llcm1 = TangoLLCMEndpoint("0.0.0.0", 5000, deploy_sap=False)
+    llcm1.connectDatacenter(dc1)
+    llcm1.connectDatacenter(dc2)
+    # run the dummy gatekeeper (in another thread, don't block)
+    llcm1.start()
+```
 
 Each VNF is based on an empty Docker container using the `ubuntu:trusty` image. The entire service is available in the `misc/` folder of the son-emu/vim-emu repository:
 
