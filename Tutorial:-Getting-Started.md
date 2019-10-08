@@ -231,9 +231,10 @@ CMD /bin/bash
 Save this in a file named "Dockerfile.iperf" (in a folder named example-containers/) and create image:
 ```sh
 sudo docker build --tag=iperf_test -f example-containers/Dockerfile.iperf example-containers/
-```
-**Repeat Workflow with custom container**  
+```  
+
 Now we can repeat the workflow shown above with changes in step 3 and 6:  
+  
 **Step 3: Instantiate two VNFs**    
 ```bash
 # 3. (Terminal2) instantiate two VNFs, one in each PoP
