@@ -91,7 +91,7 @@ def main():
 if __name__ == '__main__':
     main()
 ```
-As you see creating custom topologies is very to Containernet and Mininet. In this example the topology definition is done in the function `create_topology()`.   
+As you see creating custom topologies is very similar to Containernet and Mininet. In this example the topology definition is done in the function `create_topology()`.   
 First an DCNetwork object is created. Class DCNetwork inherits Containernet.
 ```python
 net = DCNetwork(monitor=False, enable_learning=True)
