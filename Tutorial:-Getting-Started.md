@@ -4,7 +4,7 @@ _**This site is not finished yet**_
 - [Topology definition](#topology-definition)
 - [Example 1](#example-1)
   * [Service](#service)
-  * [Topology definition](#topology-definition-1)
+  * [Define Topopology with two linked PoPs](#define-topopology-with-two-linked-PoPs)
   * [Workflow - Step-by-step](#workflow---step-by-step)
   * [Custom image](#custom-image)
 - [Example 2](#example-2)
@@ -232,8 +232,9 @@ Save this in a file named "Dockerfile.iperf" (in a folder named example-containe
 ```sh
 sudo docker build --tag=iperf_test -f example-containers/Dockerfile.iperf example-containers/
 ```
+**Repeat Workflow with custom container**  
 Now we can repeat the workflow shown above with changes in step 3 and 6:
-**Step 3: Instantiate two VNFs**  
+**Step 3: Instantiate two VNFs**    
 ```bash
 # 3. (Terminal2) instantiate two VNFs, one in each PoP
 vim-emu compute start -d dc1 -n vnf0 -i iperf_test:latest
