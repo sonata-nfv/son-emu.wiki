@@ -28,6 +28,7 @@ $ curl -X POST http://127.0.0.1:5000/instantiations -d "{}"
 {"service_instance_uuid": "aadbf833-4998-4dfd-8136-72d143b099f3",
  "id": "aadbf833-4998-4dfd-8136-72d143b099f3"}
 ```  
+Get onboarded services:
 ```sh
 $ curl -X GET http://127.0.0.1:5000/services
 [{"created_at": "2019-10-09 07:54:45.097627",
