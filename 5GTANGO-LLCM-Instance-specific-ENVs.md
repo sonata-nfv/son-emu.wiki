@@ -3,6 +3,8 @@ The 5GTANGO LLCM allows to load instance-specific environment variables (introdu
 Example:
 
 ```python
+  from emuvim.api.tango.llcm import StaticConfigPlacement
+  [...]
   llcm1 = TangoLLCMEndpoint(
         "0.0.0.0", 32002, deploy_sap=False,
         placement_algorithm_obj=StaticConfigPlacement(
