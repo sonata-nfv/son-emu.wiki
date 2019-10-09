@@ -32,9 +32,9 @@ In examples shown in this article no MANO system will be used, its functions wil
 This example shows how to use son-emu/vim-emu and how to manually deploy some example network service and chain their VNFs.
 
 ## Topology definition
-A user can define arbitrary topologies to be emulated by son-emu/vim-emu. The description of these topologies is done with Mininet-like Python scripts as described [here](https://github.com/sonata-nfv/son-emu/wiki/son-emu-topology-file). A couple of example topologies can be found [here]TODO.
+A user can define arbitrary topologies to be emulated by son-emu/vim-emu. The description of these topologies is done with Mininet-like Python scripts as described [here](https://github.com/sonata-nfv/son-emu/wiki/son-emu-topology-file). A couple of example topologies can be found [here](https://github.com/mpeuster/vim-emu-examples). Two of them will be demostrated and exaplaned in Sections below.
 
-_**TODO**_
+Define a topology includes instantiate a DCNetwork object, add datacenters, link them to create an network, instantiate APIs and connect them to the datacenters. If you are familiar with Containernet and Mininet - DCNetwork is a subclass of Containernet class(which inherits the Mininet class), so its object has pretty much the same functions. 
 
 ## Deploy empty docker containers
 ### Service
