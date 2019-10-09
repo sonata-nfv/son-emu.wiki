@@ -426,14 +426,15 @@ Example:
 Example `envs/` folder:
 
 ```
-~/tng-industrial-pilot/emulator-topologies/envs$ tree .
+~/tng-industrial-pilot$ tree
 .
-├── vnf_cc.cdu01.0.env.yml
-└── vnf_cc.cdu01.1.env.yml
+└── emulator-topologies
+    └── envs
+        ├── vnf0.vdu01.0.env.yml
+        └── vnf1.vdu01.0.env.yml
 ```
 
-ENV file:
-
+vnf0.vdu01.0.env.yml:
 ```yml
 ---
 TEST_VAR: "this is some value"
