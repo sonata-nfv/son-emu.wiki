@@ -30,5 +30,7 @@ $ curl -X POST http://127.0.0.1:5000/instantiations -d "{}"
 ```  
 ```sh
 $ curl -X GET http://127.0.0.1:5000/services
-[{"created_at": "2019-10-09 07:54:45.097627", "nsd": {"version": "0.9", "name": "emulator_example"}, "uuid": "71f7178e-9e6f-4531-b37e-914e3e3b8434"}]
+[{"created_at": "2019-10-09 07:54:45.097627",
+"nsd": {"version": "0.9", "name": "emulator_example"},
+"uuid": "71f7178e-9e6f-4531-b37e-914e3e3b8434"}]
 ```
