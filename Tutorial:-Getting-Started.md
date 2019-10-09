@@ -421,10 +421,8 @@ Example:
         placement_algorithm_obj=StaticConfigPlacement(
             "~/tng-industrial-pilot/emulator-topologies/static_placement.yml"),
         env_conf_folder="~/tng-industrial-pilot/emulator-topologies/envs/")
-``` 
-
-Example `envs/` folder:
-
+```  
+This would afford the following directory structure in the `tng-industrial-pilot` folder:  
 ```
 ~/tng-industrial-pilot$ tree
 .
@@ -433,10 +431,27 @@ Example `envs/` folder:
         ├── vnf0.vdu01.0.env.yml
         └── vnf1.vdu01.0.env.yml
 ```
-
-vnf0.vdu01.0.env.yml:
+Note that the `static_placement.yml` does not have to exist, but the path must be given.
+Both yaml files look like this:  
+  
+vnf0.vdu01.0.env.yml and vnf1.vdu01.0.env.yml:
 ```yml
 ---
 TEST_VAR: "this is some value"
 ANOTHER_VAR: 1
+```  
+The result can be checkel with `printenv`:
+```sh
+containernet> vnf0.vdu01.0 printenv
+HOSTNAME=vnf0.vdu01.0
+ANOTHER_VAR=1
+TERM=xterm
+TEST_VAR="this is some value"
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+VNF_NAME=vnf0.vdu01.0
+PWD=/
+PS1=
+SHLVL=1
+HOME=/root
+_=/usr/bin/printenv
 ```
