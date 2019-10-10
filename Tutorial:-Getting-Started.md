@@ -9,7 +9,7 @@ _**This site is not finished yet**_
   * [Custom image](#custom-image)
 - [Deploy a 5GTANGO service package](#deploy-a-5gtango-service-package)
   * [Preparation (optional)](#preparation--optional-)
-  * [Workflow with a 5GTANGO service package - Step-by-step](#workflow-with-a-5GTANGO-service-package---step-by-step-1)
+  * [Workflow with a 5GTANGO service package - Step-by-step](#workflow-with-a-5gtango-service-package---step-by-step)
 - [5GTANGO LLCM Instance specific ENVs](#5gtango-llcm-instance-specific-envs)
 
 ---
