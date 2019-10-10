@@ -8,7 +8,7 @@ _**This site is not finished yet**_
   * [Workflow with simple docker containers - Step-by-step](#workflow-with-simple-docker-containers---step-by-step)
   * [Custom image](#custom-image)
 - [Deploy a 5GTANGO service package](#deploy-a-5gtango-service-package)
-  * [Preparation (optional)](#preparation--optional-)
+  * [Preparation](#preparation)
   * [Workflow with a 5GTANGO service package - Step-by-step](#workflow-with-a-5gtango-service-package---step-by-step)
 - [5GTANGO LLCM Instance specific ENVs](#5gtango-llcm-instance-specific-envs)
 
@@ -287,7 +287,9 @@ Each VNF is based on an empty Docker container using the `ubuntu:trusty` image. 
 * Demo NS 5GTANGO pre-packed package: [`misc/eu.5gtango.emulator-example-service.0.1.tgo`](https://github.com/sonata-nfv/son-emu/tree/master/misc)
 
 
-### Preparation (optional)
+### Preparation  
+**(optional)**  
+  
 If you want, you can create your own 5GTANGO network service package using the 5GTANGO packaging tool. To install this tool, please follow the instructions given in its repository: [tng-sdk-package](https://github.com/sonata-nfv/tng-sdk-package).
 
 ```bash
