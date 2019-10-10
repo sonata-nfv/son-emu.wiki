@@ -411,20 +411,16 @@ containernet> exit
 ```
 ## 5GTANGO LLCM Instance specific ENVs
 
-The 5GTANGO LLCM allows to load instance-specific environment variables (introduced for 5GTANGO NetSoft'19 demo). The idea is to look for `<container_name>.env.yml` files in a specific folder. If it finds those, it loads the ENVs and injects it into the containers upon start. This allows to simply configure complex service deployments with multiple instances, where each instance has its own config.
+The 5GTANGO LLCM allows to load instance-specific environment variables (introduced for 5GTANGO NetSoft'19 demo). The idea is to look for `<container_name>.env.yml` files in a specific folder. If it finds those, it loads the ENVs and injects it into the containers upon start. This allows to simply configure complex service deployments with multiple instances, where each instance has its own config.  
+So the TangoLLCMEndpoint constructor has the parameter `env_conf_folder` which you can assign a folder with yaml files.
 
 Example:
 
 ```python
-  from emuvim.api.tango.llcm import StaticConfigPlacement
-  [...]
   llcm1 = TangoLLCMEndpoint(
-        "0.0.0.0", 32002, deploy_sap=False,
-        placement_algorithm_obj=StaticConfigPlacement(
-            "~/tng-industrial-pilot/emulator-topologies/static_placement.yml"),
+        "0.0.0.0", 32002, deploy_sap=False,,
         env_conf_folder="~/tng-industrial-pilot/emulator-topologies/envs/")
-```  
-This would afford the following directory structure in the `tng-industrial-pilot` folder:  
+```    
 ```
 ~/tng-industrial-pilot$ tree
 .
@@ -433,7 +429,6 @@ This would afford the following directory structure in the `tng-industrial-pilot
         ├── vnf0.vdu01.0.env.yml
         └── vnf1.vdu01.0.env.yml
 ```
-Note that the `static_placement.yml` does not have to exist, but the path must be given.
 Both yaml files look like this:  
   
 vnf0.vdu01.0.env.yml and vnf1.vdu01.0.env.yml:
