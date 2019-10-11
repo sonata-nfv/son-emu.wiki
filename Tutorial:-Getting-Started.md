@@ -412,15 +412,13 @@ containernet> exit
 ## 5GTANGO LLCM Instance specific ENVs
 
 The 5GTANGO LLCM allows to load instance-specific environment variables (introduced for 5GTANGO NetSoft'19 demo). The idea is to look for `<container_name>.env.yml` files in a specific folder. If it finds those, it loads the ENVs and injects it into the containers upon start. This allows to simply configure complex service deployments with multiple instances, where each instance has its own config.  
-So the TangoLLCMEndpoint constructor has the parameter `env_conf_folder` which you can assign a folder with yaml files.
-
-Example:
-
+So the TangoLLCMEndpoint constructor has the parameter `env_conf_folder` which you can assign a folder with yaml files. Example:  
 ```python
   llcm1 = TangoLLCMEndpoint(
         "0.0.0.0", 32002, deploy_sap=False,,
         env_conf_folder="~/tng-industrial-pilot/emulator-topologies/envs/")
 ```    
+Folder:  
 ```
 ~/tng-industrial-pilot$ tree
 .
@@ -437,7 +435,7 @@ vnf0.vdu01.0.env.yml and vnf1.vdu01.0.env.yml:
 TEST_VAR: "this is some value"
 ANOTHER_VAR: 1
 ```  
-The result can be checkel with `printenv`:
+The result can be checked with `printenv`:
 ```sh
 containernet> vnf0.vdu01.0 printenv
 HOSTNAME=vnf0.vdu01.0
@@ -451,4 +449,25 @@ PS1=
 SHLVL=1
 HOME=/root
 _=/usr/bin/printenv
+```
+
+## 5GTANGO LLCM Placement
+To determine to the PoP on which a VNF should be placed TangoLLCMEndpoint constructor has the parameter `placement_algorithm_obj`, which expects an object of one three classes: `FirstDcPlacement` (default), RoundRobinDcPlacement, `StaticConfigPlacement` from `emuvim.api.tango.llcm`.  
+  
+In case of `FirstDcPlacement` all the VNFs will be placed on the first PoP in the list.  
+`RoundRobinDcPlacement` places the first VNF on the first PoP, the second VNF on the second Pop and so on and after the last PoP it begins with first again, as long as there are VNFs to place.  
+In StaticConfigPlacement the placement is determined by a config yaml file, whose path you path you have to pass to the contructor:
+```python
+  from emuvim.api.tango.llcm import StaticConfigPlacement
+  [...]
+  llcm1 = TangoLLCMEndpoint(
+        "0.0.0.0", 32002, deploy_sap=False,
+        placement_algorithm_obj=StaticConfigPlacement(
+            "~/tng-industrial-pilot/emulator-topologies/static_placement.yml"))
+```  
+static_placement.yml:
+```yaml
+vnf0.vdu01.0: dc1
+vnf1.vdu01.0: dc2
+[...]
 ```
