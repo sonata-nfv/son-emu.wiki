@@ -458,7 +458,7 @@ In case of `FirstDcPlacement` all the VNFs will be placed on the first PoP in th
   
 `RoundRobinDcPlacement` places the first VNF on the first PoP, the second VNF on the second Pop and so on and after the last PoP it begins with first again, as long as there are VNFs to place.  
   
-In StaticConfigPlacement the placement is determined by a config yaml file, whose path you path you have to pass to the contructor:
+In `StaticConfigPlacement` the placement is determined by a config yaml file, whose path you path you have to pass to the contructor:
 ```python
   from emuvim.api.tango.llcm import StaticConfigPlacement
   [...]
