@@ -207,9 +207,10 @@ If you don't terminate the emulator properly or an error occurs during execution
 
 Of course it could be necessary to do other tests than ping and so other tools could be needed, which are not installed in the `ubuntu:trusty` Docker image.
 
-### Custom image
+### Custom image  
+_**TODO**_  
 Let's create our own Docker image which will contain what is needed. If you are not familiar with Docker, maybe first you want to checkout the according [Get Started Article](https://docs.docker.com/get-started/). Short summary of what to do: first we create a "Dockerfile", which is some kind of descriptor of the image to create. Then from this Dockerfile we create the image and modify our script to use it.
-Docker containers used in Containernet must fullfill [certain requirements](https://github.com/containernet/containernet/wiki/Container-Requirements-and-Compatibility). It has to have following packages installed:
+Docker containers used in Containernet must fullfill [certain requirements](https://github.com/sonata-nfv/son-emu/wiki/Container-Requirements). It has to have following packages installed:
 - net-tools
 - iputils-ping
 - iproute2  
