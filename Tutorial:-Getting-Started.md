@@ -214,7 +214,7 @@ Docker containers used in Containernet must fullfill [certain requirements](http
 - net-tools
 - iputils-ping
 - iproute2  
-
+Also for vim-emu containers must contain two environment variables - VIM_EMU_CMD and VIM_EMU_CMD_STOP. The first defines the command to execute after the container is created and the network is set up. The second defines a shutdown command.
 Our Dockerfile:
 ```
 # parent image
@@ -235,9 +235,9 @@ ENV VIM_EMU_CMD_STOP "echo 'Stop iperf_server'"
 # run bash interpreter
 CMD /bin/bash
 ```
-Save this in a file named "Dockerfile.iperf" (in a folder named example-containers/) and create image:
+Save this in a file named "Dockerfile.iperf_server" (in a folder named example-containers/) and create image:
 ```sh
-sudo docker build --tag=iperf_test -f example-containers/Dockerfile.iperf example-containers/
+sudo docker build --tag=iperf_test -f example-containers/Dockerfile.iperf_server example-containers/
 ```  
 
 Now we can repeat the workflow shown above with changes in step 3 and 6:  
