@@ -229,8 +229,8 @@ RUN apt-get update && apt-get install -y \
     iperf
 
 # set entry point for emulator gatekeeper
-ENV VIM_EMU_CMD "iperf -s"
-ENV VIM_EMU_CMD_STOP "^C"
+ENV VIM_EMU_CMD "iperf -s -D"
+ENV VIM_EMU_CMD_STOP "echo 'Stop iperf_server'"
 
 # run bash interpreter
 CMD /bin/bash
