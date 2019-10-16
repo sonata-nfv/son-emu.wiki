@@ -228,6 +228,10 @@ RUN apt-get update && apt-get install -y \
     telnet telnetd \
     iperf
 
+# set entry point for emulator gatekeeper
+ENV VIM_EMU_CMD "iperf -s"
+ENV VIM_EMU_CMD_STOP "^C"
+
 # run bash interpreter
 CMD /bin/bash
 ```
