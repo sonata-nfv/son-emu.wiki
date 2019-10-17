@@ -27,5 +27,6 @@ RUN	apt-get update && apt-get install -y \
 ENV VIM_EMU_CMD "echo 'Hello World!'"
 ENV VIM_EMU_CMD_STOP "echo 'Stopping the container now.'"
 
+# CMD should always point to /bin/bash to not block the emulator
 CMD /bin/bash
 ```
