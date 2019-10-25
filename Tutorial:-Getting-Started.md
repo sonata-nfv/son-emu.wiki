@@ -209,13 +209,13 @@ Of course it could be necessary to do other tests than ping and so other tools c
 
 ### Custom image  
 _**TODO**_  
-Let's create our own Docker image which will contain what is needed. If you are not familiar with Docker, maybe first you want to checkout the according [Get Started Article](https://docs.docker.com/get-started/). Short summary of what to do: first we create a "Dockerfile", which is some kind of descriptor of the image to create. Then from this Dockerfile we create the image and modify our script to use it.
+Let's create our own Docker images which will contain what is needed. For example iperf client and server. If you are not familiar with Docker, maybe first you want to checkout the according [Get Started Article](https://docs.docker.com/get-started/). Short summary of what to do: first we create a "Dockerfiles", which is some kind of descriptor of the images to create. Then from this Dockerfiles we create the images and modify our workflow to use it.
 Docker containers used in Containernet must fullfill [certain requirements](https://github.com/sonata-nfv/son-emu/wiki/Container-Requirements). It has to have following packages installed:
 - net-tools
 - iputils-ping
 - iproute2  
 Also for vim-emu containers must contain two environment variables - VIM_EMU_CMD and VIM_EMU_CMD_STOP. The first defines the command to execute after the container is created and the network is set up. The second defines a shutdown command.
-Our Dockerfile:
+Our server Dockerfile:
 ```
 # parent image
 FROM ubuntu:trusty
@@ -235,9 +235,20 @@ ENV VIM_EMU_CMD_STOP "echo 'Stop iperf_server'"
 # run bash interpreter
 CMD /bin/bash
 ```
+Note that the iperf server was started with argument `-D` in daemon mode.
 Save this in a file named "Dockerfile.iperf_server" (in a folder named example-containers/) and create image:
 ```sh
-sudo docker build --tag=iperf_test -f example-containers/Dockerfile.iperf_server example-containers/
+sudo docker build --tag=iperf_server -f example-containers/Dockerfile.iperf_server example-containers/
+```  
+For the client we just let `ENV VIM_EMU_CMD` undefined or without real action:  
+```
+[...]
+ENV VIM_EMU_CMD "echo 'Client started'"
+[...]
+```
+And build:
+```sh
+sudo docker build --tag=iperf_client -f example-containers/Dockerfile.iperf_server example-containers/
 ```  
 
 Now we can repeat the workflow shown above with changes in step 3 and 6:  
@@ -245,17 +256,16 @@ Now we can repeat the workflow shown above with changes in step 3 and 6:
 **Step 3: Instantiate two VNFs**    
 ```bash
 # 3. (Terminal2) instantiate two VNFs, one in each PoP
-vim-emu compute start -d dc1 -n vnf0 -i iperf_test:latest
-vim-emu compute start -d dc2 -n vnf1 -i iperf_test:latest
+vim-emu compute start -d dc1 -n vnf0 -i iperf_server:latest
+vim-emu compute start -d dc2 -n vnf1 -i iperf_client:latest
 ```
 
 **Step 6: Test connectivity**  
 ```bash
 # 4. (Terminal1)
-containernet> vnf0 iperf -s -D
-Running Iperf Server as a daemon
-The Iperf daemon process ID : 42
 containernet> vnf1 iperf -c vnf0
+
+# Output:
 ------------------------------------------------------------
 Client connecting to 10.0.0.2, TCP port 5001
 TCP window size: 85.3 KByte (default)
@@ -266,13 +276,7 @@ TCP window size: 85.3 KByte (default)
 containernet> 
 
 ```
-Note that the iperf server was started with argument `-D` in daemon mode, because otherwise it would block Containernet's command line. There are multiple other options to work around, like using Containernet's own iperf command:
-```sh
-containernet> iperf
-*** Iperf: testing TCP bandwidth between vnf0 and vnf1 
-*** Results: ['1.10 Gbits/sec', '1.10 Gbits/sec']
-```
-Or use [multiple terminals](https://github.com/containernet/containernet/wiki/Tutorial:-Getting-Started#blocked-command-line-and-multiple-terminals).
+The same is possible with one single iperf_image, with starting the server manually, like shown [here in an Containernet example](https://github.com/containernet/containernet/wiki/Tutorial:-Getting-Started#custom-image).
 
 ## Deploy a 5GTANGO service package
 
@@ -479,23 +483,7 @@ vnf1.vdu01.0: dc2
 [...]
 ```
 ## Snort
-## Preparation
 
-```bash
-# 0. download test container images used for the examples
-docker pull sonatanfv/sonata-empty-vnf
-docker pull sonatanfv/sonata-iperf3-vnf
-docker pull sonatanfv/sonata-snort-ids-vnf
-```
-
-```bash
-# 1. package the service-project from the son-examples repository
-tng-pkg -p ns-1vnf-ids-snort3
-```
-Note: Download and package the example service like described [here](TODO)*_TODO_*.
-
-
-## Example 3: Snort IDS service package
 Deploy Snort IDS service package (from `vim-examples`), manually start additional probing containers (iperf client/server), and connect them to the deployed chain. Check if Snort VNF works correctly and monitors traffic sent between client and server container. 
 
 ### Setup:
@@ -503,6 +491,56 @@ Deploy Snort IDS service package (from `vim-examples`), manually start additiona
 +--------+     +-------+     +--------+
 | client <-----> snort <-----> server |
 +--------+     +-------+     +--------+
+```
+### Docker images and services
+For client and server iperf images will be used like shown in the [custom image](#custom-image) section.  
+The snort element will be deployed with a 5GTANGO service package and another custom docker image. 
+```sh
+snort_vim/
+├── Dockerfile
+└── snort
+    ├── log_intf_statistics.py
+    ├── restart_snort.sh
+    ├── start.sh
+    ├── stats.py
+    └── stop.sh
+```
+The most import parts here are `start.sh`, `restart_snort.sh`, `stop.sh`. The rest is for formating results. In the Dockerfile necesary packages ares installed, snort itself is downloaded and installed, necesary scripts from the snort-subdirectory added and rules for snort downloaded and set. The start and stop environment variables are set to:
+```
+ENV VIM_EMU_CMD "bash /snort/start.sh"
+ENV VIM_EMU_CMD_STOP "echo 'Stop host...'"
+```
+`VIM_EMU_CMD_STOP` is not set to `stop.sh`, because this script includes storing results, which stay in the container and would be lost after the emulater is shutdown.  
+Also two enviroment variables to the interfaces `input` and `output`:
+```
+ENV IFIN input
+ENV IFOUT output
+```
+And `start.sh` a bridge interface is set:
+```sh
+#!/bin/bash
+date > /var/log/snort/start.txt
+
+# remove IPs from input/output interface to prepare them for bridging
+ip addr flush dev $IFIN
+ip addr flush dev $IFOUT
+
+# bridge interfaces (layer 2) and let snort listen to bridge (IDS mode)
+brctl addbr br0
+brctl addif br0 $IFIN $IFOUT
+ifconfig br0 up
+
+sh restart_snort.sh
+```
+In `restart_snort.sh` snort is restarted and set to listen to the `br0`-interface.
+```sh
+pkill snort
+sleep 1
+
+# run snort as background process (snort3)
+./snort -i br0 -k none -l /var/log/snort > /var/log/snort/snort_output.log 2>&1 &
+
+echo "Snort VNF started ..."
 ```
 
 ### Step-by-step example:
@@ -569,13 +607,13 @@ Started result processing ...
 [...]
 done.
 
-# 9.1 (Terminal1) 
+# 9.1 (Terminal1) Check whether result files are there:
 containernet> vnf0.vdu01.0 ls /var/log/snort
 
 # Output:
 result.yml  snort_output.log  start.txt  stop.txt
 
-# 9.2 (Terminal2)
+# 9.2 (Terminal2) Get result files out of the container:
 $ sudo docker cp mn.vnf0.vdu01.0:/var/log/snort/result.yml .
 $ sudo docker cp mn.vnf0.vdu01.0:/var/log/snort/snort_output.log .
 $ sudo docker cp mn.vnf0.vdu01.0:/var/log/snort/start.txt .
