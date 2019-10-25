@@ -1,5 +1,3 @@
-_**This site is not finished yet**_
-
 - [Workflow](#workflow)
 - [Topology definition](#topology-definition)
 - [Deploy empty docker containers](#deploy-empty-docker-containers)
@@ -652,7 +650,7 @@ stat__br0__rx_bytes: 27612900389.0
 [...]
 ```
 **snort_output.log:**
-```sh
+```log
 Unexpected end of /proc/mounts line `overlay / overlay rw,relatime,lowerdir=/var/lib/docker/overlay2/l/ZM64DQFSGYA2IVCNJS33S5AUII:/var/lib/docker/overlay2/l/VF67RQ7SNQRBT56B3UO5DMWZ7J:/var/lib/docker/overlay2/l/PZ777ZN5ZX7GUXFET5WUX5U3BX:/var/lib/docker/overlay2/l/UMKSDIPWCSAY5MNI54BQFJIVVG:/var/lib/docker/overlay2/l/K24YEAZ7CGLMKACHHA5IMCNOYL:/var/lib/docker/overlay2/l/ZJ5EP6F73NZCEIGMDAUCWAQJPO:/var/lib/docker/overlay2/l/VVK5RLY5K7DUL4ZDPHYMMUAR6D:/var/lib/docker/overlay2/l/5I5BE27H43W5EEUBV6VIZYTO2K:/var/lib/docker/overlay2/l/JQAVZSOA7YENX'
 Unexpected end of /proc/mounts line `XJE2TZ4HHWLVN:/var/lib/docker/overlay2/l/OYWSQMWPITTEASHE2Q2H7ASZCJ:/var/lib/docker/overlay2/l/5NIFV4QTFGW65PZ7O5QERHUIZ7:/var/lib/docker/overlay2/l/5B2UEOTQOHLSAI66TOTWYEFDQQ:/var/lib/docker/overlay2/l/KFIY2PQEUB3WBR7LCPD76SIOXL:/var/lib/docker/overlay2/l/5G3UAA3GW6PV37CNXGKGP75MET:/var/lib/docker/overlay2/l/TFSXYHQIPWHZ4RNBL3YV57K7BV:/var/lib/docker/overlay2/l/BBYDYGSYJ6VF77UDMFJTSRSXHL:/var/lib/docker/overlay2/l/MU6U3YUCC4RFTGQ6ZA76CE5GLU:/var/lib/docker/overlay2/l/GD24DLKQJBRUTC4234ME7V5YHJ:/var/lib/do'
 Unexpected end of /proc/mounts line `cker/overlay2/l/5OEYWZN3FX263GMFI52EQWFBLC:/var/lib/docker/overlay2/l/KL77JEABNISA7PZ6SBHTPICNML:/var/lib/docker/overlay2/l/HWILQKUWANDSV54HRN63OYDJWP:/var/lib/docker/overlay2/l/25V4RPK2P7UNXJ4NFGNHFZ6QCL:/var/lib/docker/overlay2/l/2TZGTPOA5PYTH2UJFBCQIR3W4J:/var/lib/docker/overlay2/l/OMBUM5XG4MIXREQ5TN5ZRJJQZL:/var/lib/docker/overlay2/l/AHEGARHJDHQ2D2YIFAGDQL32LC:/var/lib/docker/overlay2/l/ZKQ6UDZH63DQZ7RNOD3SN2R2CU:/var/lib/docker/overlay2/l/ETPEIDQJRD6DFVNZDT4SWDHTSR:/var/lib/docker/overlay2/l/PWZ2GBV53'
