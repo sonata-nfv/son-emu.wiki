@@ -542,7 +542,10 @@ sleep 1
 
 echo "Snort VNF started ..."
 ```
-
+We build the image with tag `snort_vim`:
+```sh
+sudo docker build -t snort_vim snort-vim
+```
 ### Workflow - Step-by-step:
 
 ```bash
