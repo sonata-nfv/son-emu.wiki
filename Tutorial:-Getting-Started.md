@@ -709,6 +709,7 @@ timing
 o")~   Snort exiting
 ```  
   
+  
 The error messages at the beginning are harmless and can be safely ignored.  
 **start.txt**:
 ```
