@@ -484,7 +484,7 @@ vnf1.vdu01.0: dc2
 ```
 ## Example of a simple snort setup
 
-Deploy Snort IDS service package (from `vim-examples`), manually start additional probing containers (iperf client/server), and connect them to the deployed chain. Check if Snort VNF works correctly and monitors traffic sent between client and server container. 
+Deploy Snort IDS service package (from `vim-examples`), manually start additional probing containers (iperf client/server), and connect them to the deployed chain. Check if Snort VNF works correctly and monitors traffic sent between client and server container. For topology the script [tango_default_cli_topology_1_pop.py]() will be used, with only one PoP.
 
 ### Setup:
 ```
@@ -510,13 +510,13 @@ The most import parts here are `start.sh`, `restart_snort.sh`, `stop.sh`. The re
 ENV VIM_EMU_CMD "bash /snort/start.sh"
 ENV VIM_EMU_CMD_STOP "echo 'Stop host...'"
 ```
-`VIM_EMU_CMD_STOP` is not set to `stop.sh`, because this script includes storing results, which stay in the container and would be lost after the emulater is shutdown.  
-Also two enviroment variables to the interfaces `input` and `output`:
+`VIM_EMU_CMD_STOP` is not set to `stop.sh`, because this script includes storing results, which stay in the container and would be lost after the emulator is shutdown. See in the workflow section further down for more.  
+Also two environment variables to the interfaces `input` and `output`:
 ```
 ENV IFIN input
 ENV IFOUT output
 ```
-And `start.sh` a bridge interface is set:
+And in `start.sh` a bridge interface is created:
 ```sh
 #!/bin/bash
 date > /var/log/snort/start.txt
@@ -543,7 +543,7 @@ sleep 1
 echo "Snort VNF started ..."
 ```
 
-### Step-by-step example:
+### Workflow - Step-by-step:
 
 ```bash
 # 1. (Terminal1) start the demo topology
@@ -624,7 +624,7 @@ containernet> exit
 [...]
 ```
 ### Results
-result.yml (an extract):
+**result.yml (an extract):**
 ```yml
 snort3_total_allow: 7399530.0
 snort3_total_analyzed: 7399530.0
@@ -637,7 +637,7 @@ stat__br0__multicast: 0.0
 stat__br0__rx_bytes: 27612900389.0
 [...]
 ```
-snort_output.log:
+**snort_output.log:**
 ```sh
 Unexpected end of /proc/mounts line `overlay / overlay rw,relatime,lowerdir=/var/lib/docker/overlay2/l/ZM64DQFSGYA2IVCNJS33S5AUII:/var/lib/docker/overlay2/l/VF67RQ7SNQRBT56B3UO5DMWZ7J:/var/lib/docker/overlay2/l/PZ777ZN5ZX7GUXFET5WUX5U3BX:/var/lib/docker/overlay2/l/UMKSDIPWCSAY5MNI54BQFJIVVG:/var/lib/docker/overlay2/l/K24YEAZ7CGLMKACHHA5IMCNOYL:/var/lib/docker/overlay2/l/ZJ5EP6F73NZCEIGMDAUCWAQJPO:/var/lib/docker/overlay2/l/VVK5RLY5K7DUL4ZDPHYMMUAR6D:/var/lib/docker/overlay2/l/5I5BE27H43W5EEUBV6VIZYTO2K:/var/lib/docker/overlay2/l/JQAVZSOA7YENX'
 Unexpected end of /proc/mounts line `XJE2TZ4HHWLVN:/var/lib/docker/overlay2/l/OYWSQMWPITTEASHE2Q2H7ASZCJ:/var/lib/docker/overlay2/l/5NIFV4QTFGW65PZ7O5QERHUIZ7:/var/lib/docker/overlay2/l/5B2UEOTQOHLSAI66TOTWYEFDQQ:/var/lib/docker/overlay2/l/KFIY2PQEUB3WBR7LCPD76SIOXL:/var/lib/docker/overlay2/l/5G3UAA3GW6PV37CNXGKGP75MET:/var/lib/docker/overlay2/l/TFSXYHQIPWHZ4RNBL3YV57K7BV:/var/lib/docker/overlay2/l/BBYDYGSYJ6VF77UDMFJTSRSXHL:/var/lib/docker/overlay2/l/MU6U3YUCC4RFTGQ6ZA76CE5GLU:/var/lib/docker/overlay2/l/GD24DLKQJBRUTC4234ME7V5YHJ:/var/lib/do'
@@ -696,11 +696,12 @@ timing
                  pkts/sec: 40759
 o")~   Snort exiting
 ```
-start.txt:
+The error messages at the beginning are harmless and can be safely ignored.  
+**start.txt**:
 ```
 Fri Oct 25 13:49:23 UTC 2019
 ```
-stop.txt
+**stop.txt:**
 ```
 Fri Oct 25 14:00:39 UTC 2019
 ```
