@@ -15,7 +15,7 @@ _**This site is not finished yet**_
 - [Example of a simple snort setup](#example-of-a-simple-snort-setup)
   * [Setup](#setup)
   * [Docker images and services](#docker-images-and-services)
-  * [Workflow of the snort example - Step-by-step:](#workflow-of-the-snort-example---step-by-step-)
+  * [Workflow of the snort example - Step-by-step](#workflow-of-the-snort-example---step-by-step)
   * [Results](#results)
 
 ---
@@ -554,7 +554,7 @@ sudo docker build -t snort_vim snort-vim
 ```
 The service package for snort is [here](). Note that if your snort image is tagged differently you have to adjust the [vnf-descriptor]().  
   
-### Workflow of the snort example - Step-by-step:
+### Workflow of the snort example - Step-by-step
 ```bash
 # 1. (Terminal1) start the demo topology
 sudo python tango_default_cli_topology_1_pop.py
