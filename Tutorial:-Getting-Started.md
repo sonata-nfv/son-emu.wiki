@@ -546,6 +546,8 @@ We build the image with tag `snort_vim`:
 ```sh
 sudo docker build -t snort_vim snort-vim
 ```
+The service package for snort is [here](). Note that if your snort image is tagged differently you have to adjust the [vnf-descriptor]().  
+  
 ### Workflow of the snort example - Step-by-step:
 ```bash
 # 1. (Terminal1) start the demo topology
@@ -701,7 +703,8 @@ timing
                   packets: 27267817
                  pkts/sec: 40759
 o")~   Snort exiting
-```
+```  
+  
 The error messages at the beginning are harmless and can be safely ignored.  
 **start.txt**:
 ```
