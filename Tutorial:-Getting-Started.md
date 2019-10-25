@@ -547,7 +547,6 @@ We build the image with tag `snort_vim`:
 sudo docker build -t snort_vim snort-vim
 ```
 ### Workflow of the snort example - Step-by-step:
-Steps 2-6 of terminal 2 are available as a  [bash script]().
 ```bash
 # 1. (Terminal1) start the demo topology
 sudo python tango_default_cli_topology_1_pop.py
@@ -625,6 +624,10 @@ $ sudo docker cp mn.vnf0.vdu01.0:/var/log/snort/stop.txt .
 # 10 (Terminal1) Stop emulator:
 containernet> exit
 [...]
+```
+Steps 2-6 of terminal 2 are available as a  [bash script](), path to service package as first argument required:
+```sh
+bash terminal2.sh _path_/_to_/de.upb.ns-1vnf-ids-snort3.0.1.tgo
 ```
 ### Results
 **result.yml (an extract):**
