@@ -482,7 +482,7 @@ vnf0.vdu01.0: dc1
 vnf1.vdu01.0: dc2
 [...]
 ```
-## Snort
+## Example of a simple snort setup
 
 Deploy Snort IDS service package (from `vim-examples`), manually start additional probing containers (iperf client/server), and connect them to the deployed chain. Check if Snort VNF works correctly and monitors traffic sent between client and server container. 
 
@@ -622,4 +622,85 @@ $ sudo docker cp mn.vnf0.vdu01.0:/var/log/snort/stop.txt .
 # 10 (Terminal1) Stop emulator:
 containernet> exit
 [...]
+```
+### Results
+result.yml (an extract):
+```yml
+snort3_total_allow: 7399530.0
+snort3_total_analyzed: 7399530.0
+snort3_total_discards: 324274.0
+snort3_total_dropped: 19868465.0
+snort3_total_outstanding: 19868287.0
+snort3_total_received: 27267817.0
+stat__br0__collisions: 0.0
+stat__br0__multicast: 0.0
+stat__br0__rx_bytes: 27612900389.0
+[...]
+```
+snort_output.log:
+```sh
+Unexpected end of /proc/mounts line `overlay / overlay rw,relatime,lowerdir=/var/lib/docker/overlay2/l/ZM64DQFSGYA2IVCNJS33S5AUII:/var/lib/docker/overlay2/l/VF67RQ7SNQRBT56B3UO5DMWZ7J:/var/lib/docker/overlay2/l/PZ777ZN5ZX7GUXFET5WUX5U3BX:/var/lib/docker/overlay2/l/UMKSDIPWCSAY5MNI54BQFJIVVG:/var/lib/docker/overlay2/l/K24YEAZ7CGLMKACHHA5IMCNOYL:/var/lib/docker/overlay2/l/ZJ5EP6F73NZCEIGMDAUCWAQJPO:/var/lib/docker/overlay2/l/VVK5RLY5K7DUL4ZDPHYMMUAR6D:/var/lib/docker/overlay2/l/5I5BE27H43W5EEUBV6VIZYTO2K:/var/lib/docker/overlay2/l/JQAVZSOA7YENX'
+Unexpected end of /proc/mounts line `XJE2TZ4HHWLVN:/var/lib/docker/overlay2/l/OYWSQMWPITTEASHE2Q2H7ASZCJ:/var/lib/docker/overlay2/l/5NIFV4QTFGW65PZ7O5QERHUIZ7:/var/lib/docker/overlay2/l/5B2UEOTQOHLSAI66TOTWYEFDQQ:/var/lib/docker/overlay2/l/KFIY2PQEUB3WBR7LCPD76SIOXL:/var/lib/docker/overlay2/l/5G3UAA3GW6PV37CNXGKGP75MET:/var/lib/docker/overlay2/l/TFSXYHQIPWHZ4RNBL3YV57K7BV:/var/lib/docker/overlay2/l/BBYDYGSYJ6VF77UDMFJTSRSXHL:/var/lib/docker/overlay2/l/MU6U3YUCC4RFTGQ6ZA76CE5GLU:/var/lib/docker/overlay2/l/GD24DLKQJBRUTC4234ME7V5YHJ:/var/lib/do'
+Unexpected end of /proc/mounts line `cker/overlay2/l/5OEYWZN3FX263GMFI52EQWFBLC:/var/lib/docker/overlay2/l/KL77JEABNISA7PZ6SBHTPICNML:/var/lib/docker/overlay2/l/HWILQKUWANDSV54HRN63OYDJWP:/var/lib/docker/overlay2/l/25V4RPK2P7UNXJ4NFGNHFZ6QCL:/var/lib/docker/overlay2/l/2TZGTPOA5PYTH2UJFBCQIR3W4J:/var/lib/docker/overlay2/l/OMBUM5XG4MIXREQ5TN5ZRJJQZL:/var/lib/docker/overlay2/l/AHEGARHJDHQ2D2YIFAGDQL32LC:/var/lib/docker/overlay2/l/ZKQ6UDZH63DQZ7RNOD3SN2R2CU:/var/lib/docker/overlay2/l/ETPEIDQJRD6DFVNZDT4SWDHTSR:/var/lib/docker/overlay2/l/PWZ2GBV53'
+Unexpected end of /proc/mounts line `6Q57Z5QLKLAJZPVAW:/var/lib/docker/overlay2/l/YOTYO4PGDFFESGB35HNZTFKLMS:/var/lib/docker/overlay2/l/BJQIRGXLFZOLOBKUG7NXBVUTXN:/var/lib/docker/overlay2/l/EZB2XEJDY66MCD47EOKDDMU7CE:/var/lib/docker/overlay2/l/RDZ5X652GTVSQK4ZPK57IKNIQ6:/var/lib/docker/overlay2/l/X4MUFW5YBKIK5ZF2TR2PEXLWIY:/var/lib/docker/overlay2/l/J4TBHM4GSWX4BGDUZ3KSD7CSFQ:/var/lib/docker/overlay2/l/V4QOWSEOWNYTB4DLDH2C2ALSP7,upperdir=/var/lib/docker/overlay2/d158c16e38c3af2dd8ad2d0a793ff9fc34f0040365dc6dc54a09fa36846c7ee4/diff,workdir=/va'
+--------------------------------------------------
+o")~   Snort++ 3.0.0-247
+--------------------------------------------------
+--------------------------------------------------
+pcap DAQ configured to passive.
+Commencing packet processing
+++ [0] br0
+** caught term signal
+== stopping
+-- [0] br0
+--------------------------------------------------
+Packet Statistics
+--------------------------------------------------
+daq
+                 received: 27267817
+                 analyzed: 7399530
+                  dropped: 19868465
+              outstanding: 19868287
+                    allow: 7399530
+                     idle: 634
+                 rx_bytes: 1616173343
+--------------------------------------------------
+codec
+                    total: 7399530     	(100.000%)
+                 discards: 324274      	(  4.382%)
+                      arp: 6           	(  0.000%)
+                      eth: 7399530     	(100.000%)
+                    icmp4: 18          	(  0.000%)
+                    icmp6: 3218825     	( 43.500%)
+                     ipv4: 876304      	( 11.843%)
+                     ipv6: 6523220     	( 88.157%)
+            ipv6_hop_opts: 2092129     	( 28.274%)
+                      tcp: 552012      	(  7.460%)
+                      udp: 3304395     	( 44.657%)
+                     vlan: 20          	(  0.000%)
+--------------------------------------------------
+Module Statistics
+--------------------------------------------------
+detection
+                 analyzed: 7399530
+--------------------------------------------------
+Summary Statistics
+--------------------------------------------------
+process
+                  signals: 1
+--------------------------------------------------
+timing
+                  runtime: 00:11:09
+                  seconds: 669.853189
+                  packets: 27267817
+                 pkts/sec: 40759
+o")~   Snort exiting
+```
+start.txt:
+```
+Fri Oct 25 13:49:23 UTC 2019
+```
+stop.txt
+```
+Fri Oct 25 14:00:39 UTC 2019
 ```
