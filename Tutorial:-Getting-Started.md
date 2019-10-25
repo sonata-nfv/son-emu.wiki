@@ -478,3 +478,122 @@ vnf0.vdu01.0: dc1
 vnf1.vdu01.0: dc2
 [...]
 ```
+## Snort
+## Preparation
+
+```bash
+# 0. download test container images used for the examples
+docker pull sonatanfv/sonata-empty-vnf
+docker pull sonatanfv/sonata-iperf3-vnf
+docker pull sonatanfv/sonata-snort-ids-vnf
+```
+
+```bash
+# 1. package the service-project from the son-examples repository
+tng-pkg -p ns-1vnf-ids-snort3
+```
+Note: Download and package the example service like described [here](TODO)*_TODO_*.
+
+
+## Example 3: Snort IDS service package
+Deploy Snort IDS service package (from `vim-examples`), manually start additional probing containers (iperf client/server), and connect them to the deployed chain. Check if Snort VNF works correctly and monitors traffic sent between client and server container. 
+
+### Setup:
+```
++--------+     +-------+     +--------+
+| client <-----> snort <-----> server |
++--------+     +-------+     +--------+
+```
+
+### Step-by-step example:
+
+```bash
+# 1. (Terminal1) start the demo topology
+sudo python tango_default_cli_topology_1_pop.py
+
+# 2. (Terminal2) push snort service package to dummy gatekeeper
+curl -i -X POST -F package=@de.upb.ns-1vnf-ids-snort3.0.1.tgo http://127.0.0.1:5000/packages
+
+# 3. (Terminal2) instantiate snort service
+curl -X POST http://127.0.0.1:5000/instantiations -d "{}"
+
+# 4. (Terminal2) start additional probing containers (iperf3 client and server)
+vim-emu compute start -d dc1 -n client -i iperf_vim_client:latest
+vim-emu compute start -d dc1 -n server -i iperf_vim_server:latest
+
+# 5. (Terminal2) check if all containers are up
+vim-emu compute list
+
+# Output:
++--------------+--------------+-------------------------+-------------------+-------------------------------------+
+| Datacenter   | Container    | Image                   | Interface list    | Datacenter interfaces               |
++==============+==============+=========================+===================+=====================================+
+| dc1          | client       | iperf_vim_client:latest | emu0              | dc1.s1-eth4                         |
++--------------+--------------+-------------------------+-------------------+-------------------------------------+
+| dc1          | vnf0.vdu01.0 | snort_vim:latest        | mgmt,input,output | dc1.s1-eth1,dc1.s1-eth2,dc1.s1-eth3 |
++--------------+--------------+-------------------------+-------------------+-------------------------------------+
+| dc1          | server       | iperf_vim_server:latest | emu0              | dc1.s1-eth5                         |
++--------------+--------------+-------------------------+-------------------+-------------------------------------+
+
+
+# 6. (Terminal2) connect probing containers to chain
+vim-emu network add -b -src client:emu0 -dst vnf0.vdu01.0:input
+vim-emu network add -b -src vnf0.vdu01.0:output -dst server:emu0
+
+# 7.1 (Terminal1) verify that client can connect to server through IDS VNF
+containernet>  client ping -c 5 server
+
+# Output:
+PING 10.0.0.8 (10.0.0.8): 56 data bytes
+64 bytes from 10.0.0.8: icmp_seq=0 ttl=64 time=0.130 ms
+... and so on ...
+
+# 7.2 (Terminal1) measure bandwidth
+containernet> client iperf -c server
+------------------------------------------------------------
+Client connecting to 10.0.0.8, TCP port 5001
+TCP window size: 85.3 KByte (default)
+------------------------------------------------------------
+[  3] local 10.0.0.6 port 35170 connected with 10.0.0.8 port 5001
+[ ID] Interval       Transfer     Bandwidth
+[  3]  0.0-10.0 sec  24.3 GBytes  20.9 Gbits/sec
+
+# 8 (Terminal1) verify that the Snort IDS investigated our ping traffic
+containernet> vnf0.vdu01.0 sh stop.sh
+
+# Output:
+Started result processing ...
+Added: snort3_total_received = 38392748.000000
+Added: snort3_total_analyzed = 12282752.000000
+Added: snort3_total_dropped = 26110177.000000
+Added: snort3_total_outstanding = 26109996.000000
+Added: snort3_total_allow = 12282752.000000
+Added: snort3_total_discards = 375326.000000
+Writing '/var/log/snort/result.yml'
+done.
+Collecting intf statistics...
+Out: /var/log/snort/result.yml
+----mgmt
+----eth0
+----br0
+----input
+----output
+----lo
+Reading '/var/log/snort/result.yml'
+Writing '/var/log/snort/result.yml'
+done.
+
+# 9.1 (Terminal1)
+containernet> vnf0.vdu01.0 ls /var/log/snort
+
+# Output:
+result.yml  snort_output.log  start.txt  stop.txt
+
+# 9.2 (Terminal2)
+$ sudo docker cp mn.vnf0.vdu01.0:/var/log/snort/result.yml .
+$ sudo docker cp mn.vnf0.vdu01.0:/var/log/snort/snort_output.log .
+$ sudo docker cp mn.vnf0.vdu01.0:/var/log/snort/start.txt .
+$ sudo docker cp mn.vnf0.vdu01.0:/var/log/snort/stop.txt .
+
+
+```
