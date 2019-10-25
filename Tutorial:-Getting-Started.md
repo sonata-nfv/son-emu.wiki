@@ -550,6 +550,9 @@ PING 10.0.0.8 (10.0.0.8): 56 data bytes
 
 # 7.2 (Terminal1) measure bandwidth
 containernet> client iperf -c server
+
+
+# Output:
 ------------------------------------------------------------
 Client connecting to 10.0.0.8, TCP port 5001
 TCP window size: 85.3 KByte (default)
@@ -563,27 +566,10 @@ containernet> vnf0.vdu01.0 sh stop.sh
 
 # Output:
 Started result processing ...
-Added: snort3_total_received = 38392748.000000
-Added: snort3_total_analyzed = 12282752.000000
-Added: snort3_total_dropped = 26110177.000000
-Added: snort3_total_outstanding = 26109996.000000
-Added: snort3_total_allow = 12282752.000000
-Added: snort3_total_discards = 375326.000000
-Writing '/var/log/snort/result.yml'
-done.
-Collecting intf statistics...
-Out: /var/log/snort/result.yml
-----mgmt
-----eth0
-----br0
-----input
-----output
-----lo
-Reading '/var/log/snort/result.yml'
-Writing '/var/log/snort/result.yml'
+[...]
 done.
 
-# 9.1 (Terminal1)
+# 9.1 (Terminal1) 
 containernet> vnf0.vdu01.0 ls /var/log/snort
 
 # Output:
@@ -595,5 +581,7 @@ $ sudo docker cp mn.vnf0.vdu01.0:/var/log/snort/snort_output.log .
 $ sudo docker cp mn.vnf0.vdu01.0:/var/log/snort/start.txt .
 $ sudo docker cp mn.vnf0.vdu01.0:/var/log/snort/stop.txt .
 
-
+# 10 (Terminal1) Stop emulator:
+containernet> exit
+[...]
 ```
