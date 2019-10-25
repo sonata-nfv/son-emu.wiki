@@ -11,6 +11,12 @@ _**This site is not finished yet**_
   * [Preparation](#preparation)
   * [Workflow with a 5GTANGO service package - Step-by-step](#workflow-with-a-5gtango-service-package---step-by-step)
 - [5GTANGO LLCM Instance specific ENVs](#5gtango-llcm-instance-specific-envs)
+- [5GTANGO LLCM Placement](#5gtango-llcm-placement)
+- [Example of a simple snort setup](#example-of-a-simple-snort-setup)
+  * [Setup](#setup)
+  * [Docker images and services](#docker-images-and-services)
+  * [Workflow of the snort example - Step-by-step:](#workflow-of-the-snort-example---step-by-step-)
+  * [Results](#results)
 
 ---
 
@@ -486,7 +492,7 @@ vnf1.vdu01.0: dc2
 
 Deploy Snort IDS service package (from `vim-examples`), manually start additional probing containers (iperf client/server), and connect them to the deployed chain. Check if Snort VNF works correctly and monitors traffic sent between client and server container. For topology the script [tango_default_cli_topology_1_pop.py]() will be used, with only one PoP.
 
-### Setup:
+### Setup
 ```
 +--------+     +-------+     +--------+
 | client <-----> snort <-----> server |
