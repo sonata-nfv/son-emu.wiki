@@ -51,7 +51,7 @@ Both deployed VNFs are based on an empty `ubuntu:trusty` Docker container.
 
 ### Define Topopology with two linked PoPs  
   
-tango_default_cli_topology_2_pop.py:  
+[tango_default_cli_topology_2_pop.py](https://github.com/mpeuster/vim-emu-examples/blob/master/tango_default_cli_topology_2_pop.py):  
 ```python
 import logging
 from mininet.log import setLogLevel
@@ -176,7 +176,7 @@ vim-emu compute list
 
 **Step 5: Setup chaining between VNFs**  
 
-Attention: This step is NOT needed as long as `enable_learning=True` in [tango_default_cli_topology_2_pop.py](https://github.com/sonata-nfv/son-emu/blob/master/examples/tango_default_cli_topology_2_pop.py)
+Attention: This step is NOT needed as long as `enable_learning=True` in [tango_default_cli_topology_2_pop.py](https://github.com/mpeuster/vim-emu-examples/blob/master/tango_default_cli_topology_2_pop.py)
 
 ```bash
 # 5. (Terminal2) do the chain setup
@@ -212,7 +212,6 @@ If you don't terminate the emulator properly or an error occurs during execution
 Of course it could be necessary to do other tests than ping and so other tools could be needed, which are not installed in the `ubuntu:trusty` Docker image.
 
 ### Custom image  
-_**TODO**_  
 Let's create our own Docker images which will contain what is needed. For example iperf client and server. If you are not familiar with Docker, maybe first you want to checkout the according [Get Started Article](https://docs.docker.com/get-started/). Short summary of what to do: first we create a "Dockerfiles", which is some kind of descriptor of the images to create. Then from this Dockerfiles we create the images and modify our workflow to use it.
 Docker containers used in Containernet must fullfill [certain requirements](https://github.com/sonata-nfv/son-emu/wiki/Container-Requirements). It has to have following packages installed:
 - net-tools
@@ -280,7 +279,7 @@ TCP window size: 85.3 KByte (default)
 containernet> 
 
 ```
-The same is possible with one single iperf_image, with starting the server manually, like shown [here in an Containernet example](https://github.com/containernet/containernet/wiki/Tutorial:-Getting-Started#custom-image).
+The same is possible with one single iperf_image, with starting the server manually, like shown [here in a Containernet example](https://github.com/containernet/containernet/wiki/Tutorial:-Getting-Started#custom-image).
 
 ## Deploy a 5GTANGO service package
 
@@ -294,10 +293,10 @@ In the first example raw docker images were used. Now we use an 5GTANGO service 
     llcm1.start()
 ```
 
-Each VNF is based on an empty Docker container using the `ubuntu:trusty` image. The entire service is available in the `misc/` folder of the son-emu/vim-emu repository:
+Each VNF is based on an empty Docker container using the `ubuntu:trusty` image. The entire service is available in the `services/` folder of the vim-emu-examples repository:
 
-* Demo NS 5GTANGO SDK project: [`misc/tango-demo-service-project`](https://github.com/sonata-nfv/son-emu/tree/master/misc)
-* Demo NS 5GTANGO pre-packed package: [`misc/eu.5gtango.emulator-example-service.0.1.tgo`](https://github.com/sonata-nfv/son-emu/tree/master/misc)
+* Demo NS 5GTANGO SDK project: [`services/tango-demo-service-project`](https://github.com/mpeuster/vim-emu-examples/tree/master/services)
+* Demo NS 5GTANGO pre-packed package: [`services/eu.5gtango.emulator-example-service.0.1.tgo`](https://github.com/mpeuster/vim-emu-examples/tree/master/services)
 
 
 ### Preparation  
@@ -488,7 +487,7 @@ vnf1.vdu01.0: dc2
 ```
 ## Example of a simple snort setup
 
-Deploy Snort IDS service package (from `vim-examples`), manually start additional probing containers (iperf client/server), and connect them to the deployed chain. Check if Snort VNF works correctly and monitors traffic sent between client and server container. For topology the script [tango_default_cli_topology_1_pop.py]() will be used, with only one PoP.
+Deploy Snort IDS service package (from `vim-examples`), manually start additional probing containers (iperf client/server), and connect them to the deployed chain. Check if Snort VNF works correctly and monitors traffic sent between client and server container. For topology the script [tango_default_cli_topology_1_pop.py](https://github.com/mpeuster/vim-emu-examples/blob/master/tango_default_cli_topology_1_pop.py) will be used, with only one PoP.
 
 ### Setup
 ```
@@ -550,7 +549,7 @@ We build the image with tag `snort_vim`:
 ```sh
 sudo docker build -t snort_vim snort-vim
 ```
-The service package for snort is [here](). Note that if your snort image is tagged differently you have to adjust the [vnf-descriptor]().  
+The 5GTANGO service package and the 5GTANGO source project for snort is [here](https://github.com/mpeuster/vim-emu-examples/tree/master/services). Note that if your snort image is tagged differently you have to adjust the [vnf-descriptor](https://github.com/mpeuster/vim-emu-examples/blob/master/services/ns-1vnf-ids-snort3/vnf-ids-snort3.yml).  
   
 ### Workflow of the snort example - Step-by-step
 ```bash
@@ -631,7 +630,7 @@ $ sudo docker cp mn.vnf0.vdu01.0:/var/log/snort/stop.txt .
 containernet> exit
 [...]
 ```
-Steps 2-6 of terminal 2 are available as a  [bash script](), path to service package as first argument required:
+Steps 2-6 of terminal 2 are available as a  [bash script](https://github.com/mpeuster/vim-emu-examples/blob/master/terminal2.sh), path to service package as first argument required:
 ```sh
 bash terminal2.sh _path_/_to_/de.upb.ns-1vnf-ids-snort3.0.1.tgo
 ```
